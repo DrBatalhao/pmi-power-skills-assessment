@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação de Power Skills — PMI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#FAFAF8;color:#1A1118;min-height:100vh}
+
+/* HERO */
+.hero{background:#2D0D5C;background-image:radial-gradient(ellipse at 80% 20%,rgba(108,46,185,.6) 0%,transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(232,184,75,.15) 0%,transparent 50%);padding:72px 40px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 60px)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#E8B84B;margin-bottom:20px;position:relative}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,72px);font-weight:900;line-height:1.05;color:#FAFAF8;position:relative;margin-bottom:24px}
+.hero h1 span{color:#E8B84B}
+.hero-sub{font-size:16px;font-weight:300;color:rgba(250,250,248,.75);max-width:580px;margin:0 auto 40px;line-height:1.75;position:relative}
+.btn-gold{display:inline-block;background:#E8B84B;color:#2D0D5C;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;padding:16px 52px;border:none;cursor:pointer;letter-spacing:.5px;transition:all .2s;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%)}
+.btn-gold:hover{background:#F5D78E;transform:translateY(-2px)}
+
+/* STICKY PROGRESS */
+.progress-bar{position:sticky;top:0;z-index:100;background:#2D0D5C;padding:12px 32px;display:flex;align-items:center;gap:16px}
+.prog-label{font-size:12px;font-weight:500;color:#E8B84B;white-space:nowrap;min-width:130px}
+.prog-track{flex:1;height:4px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:#E8B84B;border-radius:2px;transition:width .4s ease}
+.prog-pct{font-size:13px;font-weight:600;color:#FAFAF8;min-width:38px;text-align:right}
+
+/* MAIN */
+.main{max-width:920px;margin:0 auto;padding:0 20px 80px}
+
+/* INFO CARD */
+.info-card{background:#F2F0EB;border-left:4px solid #E8B84B;padding:28px 32px;margin:48px 0 40px}
+.info-card h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#4B1A8C;margin-bottom:10px}
+.info-card p{font-size:14px;line-height:1.8;color:#3D3040}
+
+/* METHODOLOGY BOX */
+.method-box{background:#fff;border:1px solid #D6D0DC;padding:28px 32px;margin-bottom:40px}
+.method-box h3{font-family:'Playfair Display',serif;font-size:18px;color:#4B1A8C;margin-bottom:16px}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.method-item{text-align:center;padding:14px 10px;background:#F2F0EB;border-radius:4px}
+.method-dot{width:18px;height:18px;border-radius:50%;margin:0 auto 8px}
+.method-val{font-size:22px;font-weight:700;font-family:'Playfair Display',serif;color:#2D0D5C}
+.method-name{font-size:13px;font-weight:600;color:#3D3040;margin-bottom:2px}
+.method-pts{font-size:11px;color:#7A6E7F}
+.method-formula{font-size:13px;line-height:1.7;color:#3D3040;background:#F2F0EB;padding:14px 18px;border-radius:4px;font-style:italic}
+
+/* SECTION */
+.section{margin-bottom:56px}
+.sec-header{background:#4B1A8C;color:#FAFAF8;padding:22px 32px;display:flex;align-items:center;gap:18px}
+.sec-icon{width:44px;height:44px;flex-shrink:0;background:rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sec-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#E8B84B;font-weight:600;margin-bottom:4px}
+.sec-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700}
+.legend-bar{display:flex;flex-wrap:wrap;gap:10px 20px;padding:14px 24px;background:#2D0D5C}
+.leg{display:flex;align-items:center;gap:7px;font-size:11px;color:rgba(255,255,255,.8);font-weight:500}
+.leg-dot{width:11px;height:11px;border-radius:50%}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 2px 18px rgba(75,26,140,.07)}
+thead th{background:#2D0D5C;color:#FAFAF8;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:13px 8px;text-align:center}
+thead th:first-child{text-align:left;padding-left:24px;min-width:280px}
+tbody tr{border-bottom:1px solid #E8E2EE;transition:background .15s}
+tbody tr:hover{background:rgba(75,26,140,.03)}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:13px 8px;text-align:center;font-size:13.5px}
+tbody td:first-child{text-align:left;padding-left:24px;font-size:13.5px;line-height:1.5;color:#1A1118}
+
+/* RADIO */
+.r-wrap{display:flex;justify-content:center}
+.r-wrap input{display:none}
+.r-wrap label{display:block;width:30px;height:30px;border:2px solid #D6D0DC;border-radius:50%;cursor:pointer;transition:all .15s;position:relative}
+.r-wrap label::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .15s}
+.r-wrap input:checked + label::after{transform:translate(-50%,-50%) scale(1)}
+.r-wrap label:hover{border-color:#6C2EB9}
+.c-a input:checked + label{background:#1F7A4D;border-color:#1F7A4D}
+.c-o input:checked + label{background:#2D9E6B;border-color:#2D9E6B}
+.c-s input:checked + label{background:#D4872A;border-color:#D4872A}
+.c-r input:checked + label{background:#C0442A;border-color:#C0442A}
+.c-n input:checked + label{background:#8C1A1A;border-color:#8C1A1A}
+
+/* UNANSWERED HIGHLIGHT */
+tr.unanswered td:first-child{background:#FFF3F0}
+tr.unanswered .r-wrap label{border-color:#C0442A;animation:pulse 1s ease 3}
+@keyframes pulse{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px rgba(192,68,42,.25)}}
+
+/* SUBMIT */
+.submit-area{text-align:center;padding:40px 0 0}
+.btn-purple{background:#4B1A8C;color:#FAFAF8;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;padding:18px 60px;border:none;cursor:pointer;transition:all .2s;clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%)}
+.btn-purple:hover{background:#6C2EB9;transform:translateY(-2px)}
+.warn{background:#FBE9E6;border-left:4px solid #C0442A;padding:14px 20px;margin-top:18px;font-size:14px;color:#C0442A;display:none}
+.warn.on{display:block}
+.submit-note{margin-top:14px;font-size:13px;color:#7A6E7F}
+
+/* RESULTS */
+#results{display:none;margin-top:56px}
+#results.on{display:block;animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.res-header{background:#2D0D5C;background-image:radial-gradient(ellipse at 70% 30%,rgba(108,46,185,.5) 0%,transparent 60%);padding:44px 40px;text-align:center}
+.res-header h2{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;color:#FAFAF8;margin-bottom:8px}
+.res-header p{color:rgba(250,250,248,.7);font-size:15px}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:0 4px 28px rgba(75,26,140,.1)}
+@media(max-width:680px){.res-grid{grid-template-columns:1fr 1fr}}
+.res-card{padding:28px 20px;border-right:1px solid #E8E2EE;border-bottom:1px solid #E8E2EE;text-align:center}
+.res-card:last-child{border-right:none}
+.res-icon{font-size:28px;margin-bottom:10px}
+.res-cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7A6E7F;font-weight:600;margin-bottom:6px;min-height:28px;line-height:1.4}
+.res-pct{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;line-height:1;margin-bottom:6px}
+.res-badge{font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.res-track{height:5px;background:#F2F0EB;border-radius:3px;overflow:hidden;margin-top:10px}
+.res-fill{height:100%;border-radius:3px;width:0%;transition:width 1.2s ease}
+
+.sc-ex .res-pct{color:#1F7A4D}.sc-ex .res-badge{background:#E6F5EF;color:#1F7A4D}.sc-ex .res-fill{background:#1F7A4D}
+.sc-bo .res-pct{color:#2D9E6B}.sc-bo .res-badge{background:#E8F7F1;color:#2D9E6B}.sc-bo .res-fill{background:#2D9E6B}
+.sc-re .res-pct{color:#D4872A}.sc-re .res-badge{background:#FDF3E6;color:#D4872A}.sc-re .res-fill{background:#D4872A}
+.sc-at .res-pct{color:#C0442A}.sc-at .res-badge{background:#FBE9E6;color:#C0442A}.sc-at .res-fill{background:#C0442A}
+
+/* METHODOLOGY IN RESULTS */
+.res-method{background:#F2F0EB;padding:28px 32px;margin-top:0;border-top:1px solid #D6D0DC}
+.res-method h4{font-family:'Playfair Display',serif;font-size:16px;color:#4B1A8C;margin-bottom:12px}
+.res-method p{font-size:13px;line-height:1.75;color:#3D3040}
+.res-method code{background:#fff;border:1px solid #D6D0DC;padding:2px 7px;font-size:12px;border-radius:3px;font-family:monospace}
+
+/* INSIGHTS */
+.insights{padding:40px 0 0}
+.insights h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#4B1A8C;margin-bottom:24px}
+.ins-block{background:#F2F0EB;border-left:4px solid #4B1A8C;padding:22px 26px;margin-bottom:16px}
+.ins-block h4{font-size:13px;font-weight:700;color:#4B1A8C;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.ins-block p{font-size:14px;line-height:1.75;color:#3D3040}
+
+/* NEXT STEPS */
+.next{background:#4B1A8C;color:#FAFAF8;padding:36px 36px;margin-top:32px}
+.next h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#E8B84B;margin-bottom:18px}
+.next ul{list-style:none}
+.next li{padding:9px 0 9px 22px;font-size:14px;line-height:1.65;border-bottom:1px solid rgba(255,255,255,.1);position:relative}
+.next li::before{content:'→';position:absolute;left:0;color:#E8B84B;font-weight:700}
+.next li:last-child{border-bottom:none}
+.btn-print{display:inline-block;margin-top:24px;background:#E8B84B;color:#2D0D5C;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:13px 36px;border:none;cursor:pointer;transition:all .2s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+.btn-print:hover{background:#F5D78E}
+
+@media(max-width:600px){
+.hero{padding:48px 20px 56px}
+.main{padding:0 14px 60px}
+.sec-header{padding:18px 18px}
+tbody td:first-child{padding-left:14px}
+.res-header h2{font-size:28px}
+}
+@media print{
+.hero,.progress-bar,.btn-gold,.btn-purple,.submit-area,#results .btn-print{display:none!important}
+.section{display:block!important}
+#results{display:block!important}
+}
+</style>
+
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">PMI · Project Management Institute</div>
+  <h1>Potencialize Suas<br><span>Power Skills</span></h1>
+  <p class="hero-sub">Um instrumento de autoavaliação para identificar seus pontos fortes e oportunidades de crescimento nas quatro dimensões essenciais de liderança em projetos.</p>
+  <button class="btn-gold" onclick="startAssessment()">Iniciar Avaliação →</button>
+</header>
+
+<div class="progress-bar" id="pbar" style="display:none">
+  <div class="prog-label" id="pLabel">0 / 76 respondidas</div>
+  <div class="prog-track"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+  <div class="prog-pct" id="pPct">0%</div>
+</div>
+
+<main class="main" id="mainContent" style="display:none">
+
+  <div class="info-card">
+    <h2>Como utilizar esta avaliação</h2>
+    <p>Este instrumento é composto por afirmações que indicam com que frequência você demonstra cada power skill. Não há pontuação mínima — como profissional de projetos, busque melhoria contínua. A autoavaliação exige honestidade. Se desejar, peça a colegas que também avaliem suas competências e compare as perspectivas.</p>
+  </div>
+
+  <div class="method-box">
+    <h3>📐 Como os cálculos são feitos</h3>
+    <div class="method-grid">
+      <div class="method-item"><div class="method-dot" style="background:#1F7A4D"></div><div class="method-val">5</div><div class="method-name">Sempre</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#2D9E6B"></div><div class="method-val">4</div><div class="method-name">Frequentemente</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#D4872A"></div><div class="method-val">3</div><div class="method-name">Às Vezes</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#C0442A"></div><div class="method-val">2</div><div class="method-name">Raramente</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#8C1A1A"></div><div class="method-val">1</div><div class="method-name">Nunca</div><div class="method-pts">pontos</div></div>
+    </div>
+    <div class="method-formula">
+      Pontuação % = (soma das respostas ÷ pontuação máxima possível) × 100<br><br>
+      Exemplo — Liderança Colaborativa tem 20 afirmações. Se você respondeu "Sempre" em todas:<br>
+      20 × 5 = 100 pontos (máximo). Se sua soma for 72 → <strong>72 ÷ 100 = 72%</strong><br><br>
+      Classificação: <strong>≥ 80% Excelente · ≥ 60% Bom · ≥ 40% Regular · &lt; 40% Atenção</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+
+  <div class="section" id="sec1">
+    <div class="sec-header">
+      <div class="sec-icon">🤝</div>
+      <div><div class="sec-eyebrow">Dimensão 1 de 4</div><div class="sec-title">Liderança Colaborativa</div></div>
+    </div>
+    <div class="legend-bar">
+      <div class="leg"><div class="leg-dot" style="background:#1F7A4D"></div>Sempre (5)</div>
+      <div class="leg"><div class="leg-dot" style="background:#2D9E6B"></div>Frequentemente (4)</div>
+      <div class="leg"><div class="leg-dot" style="background:#D4872A"></div>Às Vezes (3)</div>
+      <div class="leg"><div class="leg-dot" style="background:#C0442A"></div>Raramente (2)</div>
+      <div class="leg"><div class="leg-dot" style="background:#8C1A1A"></div>Nunca (1)</div>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Afirmação</th><th>Sempre</th><th>Frequent.</th><th>Às Vezes</th><th>Raramente</th><th>Nunca</th></tr></thead><tbody id="tb1"></tbody></table></div>
+  </div>
+
+  <!-- SECTION 2 -->
+
+  <div class="section" id="sec2">
+    <div class="sec-header">
+      <div class="sec-icon">💬</div>
+      <div><div class="sec-eyebrow">Dimensão 2 de 4</div><div class="sec-title">Comunicação</div></div>
+    </div>
+    <div class="legend-bar">
+      <div class="leg"><div class="leg-dot" style="background:#1F7A4D"></div>Sempre (5)</div>
+      <div class="leg"><div class="leg-dot" style="background:#2D9E6B"></div>Frequentemente (4)</div>
+      <div class="leg"><div class="leg-dot" style="background:#D4872A"></div>Às Vezes (3)</div>
+      <div class="leg"><div class="leg-dot" style="background:#C0442A"></div>Raramente (2)</div>
+      <div class="leg"><div class="leg-dot" style="background:#8C1A1A"></div>Nunca (1)</div>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Afirmação</th><th>Sempre</th><th>Frequent.</th><th>Às Vezes</th><th>Raramente</th><th>Nunca</th></tr></thead><tbody id="tb2"></tbody></table></div>
+  </div>
+
+  <!-- SECTION 3 -->
+
+  <div class="section" id="sec3">
+    <div class="sec-header">
+      <div class="sec-icon">🧩</div>
+      <div><div class="sec-eyebrow">Dimensão 3 de 4</div><div class="sec-title">Resolução de Problemas</div></div>
+    </div>
+    <div class="legend-bar">
+      <div class="leg"><div class="leg-dot" style="background:#1F7A4D"></div>Sempre (5)</div>
+      <div class="leg"><div class="leg-dot" style="background:#2D9E6B"></div>Frequentemente (4)</div>
+      <div class="leg"><div class="leg-dot" style="background:#D4872A"></div>Às Vezes (3)</div>
+      <div class="leg"><div class="leg-dot" style="background:#C0442A"></div>Raramente (2)</div>
+      <div class="leg"><div class="leg-dot" style="background:#8C1A1A"></div>Nunca (1)</div>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Afirmação</th><th>Sempre</th><th>Frequent.</th><th>Às Vezes</th><th>Raramente</th><th>Nunca</th></tr></thead><tbody id="tb3"></tbody></table></div>
+  </div>
+
+  <!-- SECTION 4 -->
+
+  <div class="section" id="sec4">
+    <div class="sec-header">
+      <div class="sec-icon">🎯</div>
+      <div><div class="sec-eyebrow">Dimensão 4 de 4</div><div class="sec-title">Pensamento Estratégico</div></div>
+    </div>
+    <div class="legend-bar">
+      <div class="leg"><div class="leg-dot" style="background:#1F7A4D"></div>Sempre (5)</div>
+      <div class="leg"><div class="leg-dot" style="background:#2D9E6B"></div>Frequentemente (4)</div>
+      <div class="leg"><div class="leg-dot" style="background:#D4872A"></div>Às Vezes (3)</div>
+      <div class="leg"><div class="leg-dot" style="background:#C0442A"></div>Raramente (2)</div>
+      <div class="leg"><div class="leg-dot" style="background:#8C1A1A"></div>Nunca (1)</div>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Afirmação</th><th>Sempre</th><th>Frequent.</th><th>Às Vezes</th><th>Raramente</th><th>Nunca</th></tr></thead><tbody id="tb4"></tbody></table></div>
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-purple" onclick="calcResults()">Ver Meu Resultado →</button>
+    <p class="submit-note">Responda todas as afirmações antes de gerar o resultado.</p>
+    <div class="warn" id="warn">⚠ Ainda existem afirmações sem resposta. As linhas destacadas em vermelho precisam ser preenchidas.</div>
+  </div>
+
+  <div id="results">
+    <div class="res-header">
+      <h2>Seu Resultado</h2>
+      <p>Baseado nas suas respostas — este é um ponto de partida para crescimento contínuo.</p>
+    </div>
+    <div class="res-grid" id="resGrid"></div>
+    <div class="res-method">
+      <h4>📐 Fórmula aplicada</h4>
+      <p>Cada resposta recebe: <code>Sempre=5</code> <code>Frequentemente=4</code> <code>Às Vezes=3</code> <code>Raramente=2</code> <code>Nunca=1</code>. A pontuação percentual de cada dimensão é calculada por <code>(soma ÷ máximo) × 100</code>, onde o máximo é o número de afirmações multiplicado por 5. A classificação final segue: <strong>≥80% Excelente · ≥60% Bom · ≥40% Regular · &lt;40% Atenção</strong>.</p>
+    </div>
+    <div class="insights">
+      <h3>Análise por Dimensão</h3>
+      <div id="insBox"></div>
+      <div class="next">
+        <h3>Próximos Passos</h3>
+        <ul>
+          <li>Identifique as inconsistências comportamentais nas quatro dimensões e reflita sobre suas causas.</li>
+          <li>Elabore um plano de ação com marcos e datas para trabalhar os pontos que precisam de melhoria.</li>
+          <li>Comece com poucos itens e vá adicionando conforme avança.</li>
+          <li>Compartilhe sua autoavaliação com colegas de confiança para enriquecer a perspectiva.</li>
+          <li>Trabalhe com seu gestor ou PMO para garantir oportunidades de desenvolvimento e treinamento.</li>
+          <li>Acesse o PMI Power Skills Resource Hub para mais recursos de desenvolvimento.</li>
+        </ul>
+        <button class="btn-print" onclick="window.print()">🖨 Imprimir / Salvar como PDF</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+var DATA = {
+  1: [
+    "Asseguro que as informações do projeto sejam compartilhadas em tempo hábil",
+    "Priorizo o desenvolvimento de relacionamentos sólidos com a equipe",
+    "Forneço transparência sobre o raciocínio por trás das decisões-chave",
+    "Me vejo e sou aceito como membro-chave da equipe",
+    "Envolvo os membros da equipe e partes interessadas na tomada de decisões",
+    "Busco opiniões divergentes de membros da equipe e partes interessadas",
+    "Trabalho e busco contribuições em todas as áreas da organização",
+    "Envolvo a equipe na resolução de problemas",
+    "Respeito a necessidade da equipe de se concentrar em suas próprias tarefas",
+    "Confio na minha equipe e nas partes interessadas",
+    "Minha equipe está capacitada para operar de forma independente",
+    "Minha equipe é encorajada a assumir riscos razoáveis",
+    "Minha equipe sabe que eu a apoio",
+    "Minha equipe e as partes interessadas estão engajadas",
+    "Minha equipe e as partes interessadas confiam em mim",
+    "Minha equipe usa 'nós' em vez de 'você' ou 'eu'",
+    "Toda a equipe se sente responsável por resolver problemas",
+    "Toda a equipe é responsável pelo sucesso geral do projeto",
+    "Toda a equipe (inclusive eu) opera com transparência",
+    "Não evitamos conflitos; os tratamos de forma construtiva"
+  ],
+  2: [
+    "Dedico tempo para pensar sobre o que preciso comunicar",
+    "Dedico tempo para pensar sobre como preciso comunicar",
+    "Adapto meu estilo de comunicação às necessidades de cada público",
+    "Adapto meu método de comunicação às necessidades de cada público",
+    "Faço perguntas para verificar o entendimento",
+    "Forneço exemplos práticos sempre que possível",
+    "Mantenho as comunicações o mais concisas possível",
+    "Observo a linguagem corporal e me adapto conforme necessário",
+    "Passo tanto tempo ouvindo quanto falando",
+    "Garanto que ouço ativamente e presto atenção",
+    "Sou cuidadoso com as palavras que uso ao me comunicar",
+    "Asseguro que comunico informações precisas",
+    "Forneço um prazo para acompanhamento e obtenção de mais detalhes",
+    "Cumpro esses prazos ou forneço uma atualização",
+    "Respondo e-mails em tempo hábil",
+    "Corrijo erros de comunicação o mais rápido possível",
+    "Sinto-me confortável para falar em público",
+    "Sinto-me confortável para me comunicar por escrito",
+    "Resolvo problemas de comunicação rapidamente",
+    "Se não tenho certeza sobre algo, deixo isso claro",
+    "Minha equipe entende como se comunicar de forma eficaz",
+    "Minha equipe se comunica de forma completa e em tempo hábil",
+    "Minha equipe está comprometida com uma comunicação aberta e honesta",
+    "As comunicações da equipe são corteses e profissionais"
+  ],
+  3: [
+    "Crio um ambiente de confiança na equipe para que eu saiba sobre os problemas",
+    "Estou disposto a tomar decisões difíceis quando necessário",
+    "Explico minhas decisões para a equipe e partes interessadas",
+    "Considero as necessidades do projeto e da equipe ao tomar decisões",
+    "Priorizo a identificação, análise e gestão de riscos",
+    "Entendo os problemas que cada risco pode causar",
+    "Trabalho com minha equipe para prevenir problemas proativamente",
+    "Acompanho para garantir que a resolução do problema tenha ocorrido",
+    "Minha equipe me informa sobre os problemas imediatamente",
+    "Minha equipe e eu trabalhamos para entender problemas e suas causas",
+    "Minha equipe analisa problemas de forma eficaz e eficiente",
+    "Como equipe, buscamos desenvolver soluções criativas",
+    "Como equipe, buscamos desenvolver soluções práticas",
+    "Como equipe, desenvolvemos abordagens alternativas",
+    "Como equipe, entendemos os prós e contras de todas as alternativas",
+    "Quando as decisões são tomadas, garanto que as ações sejam executadas"
+  ],
+  4: [
+    "Considero as implicações de negócio de cada decisão",
+    "Entendo o motivo pelo qual meus projetos estão sendo realizados",
+    "Entendo os critérios de sucesso dos meus projetos",
+    "Priorizo a capacidade de entregar benefícios ao negócio",
+    "Colaboro com patrocinadores, clientes e outras partes interessadas",
+    "Garanto que minha equipe entenda o propósito de negócio do projeto",
+    "Incentivo minha equipe a desenvolver soluções que otimizem os benefícios",
+    "Analiso o progresso em relação aos objetivos de negócio finais",
+    "Adapto a tripla restrição se isso ajudar a entregar os resultados do projeto",
+    "Identifico padrões e abordagens alternativas",
+    "Garanto que minhas ações estejam alinhadas à estratégia organizacional",
+    "Garanto que as ações da equipe estejam alinhadas à estratégia organizacional",
+    "Sinto-me confortável com a complexidade",
+    "Considero o retorno que pode ser obtido com qualquer mudança",
+    "Minha equipe considera as necessidades do cliente e do negócio",
+    "Discutimos o alinhamento de benefícios como equipe"
+  ]
+};
+
+var CATS = {
+  1: {label:"Liderança Colaborativa", icon:"🤝"},
+  2: {label:"Comunicação", icon:"💬"},
+  3: {label:"Resolução de Problemas", icon:"🧩"},
+  4: {label:"Pensamento Estratégico", icon:"🎯"}
+};
+
+var COLS = [
+  {val:'a', pts:5, cls:'c-a'},
+  {val:'o', pts:4, cls:'c-o'},
+  {val:'s', pts:3, cls:'c-s'},
+  {val:'r', pts:2, cls:'c-r'},
+  {val:'n', pts:1, cls:'c-n'}
+];
+
+var VALS = {a:5,o:4,s:3,r:2,n:1};
+
+function buildTable(tbId, sec) {
+  var tb = document.getElementById(tbId);
+  DATA[sec].forEach(function(stmt, i) {
+    var tr = document.createElement('tr');
+    tr.id = 'row_' + sec + '_' + i;
+    var html = '<td>' + stmt + '</td>';
+    COLS.forEach(function(col) {
+      var name = 'q_' + sec + '_' + i;
+      var id = name + '_' + col.val;
+      html += '<td><div class="r-wrap ' + col.cls + '">' +
+        '<input type="radio" name="' + name + '" id="' + id + '" value="' + col.val + '" onchange="onAnswer()">' +
+        '<label for="' + id + '"></label>' +
+        '</div></td>';
+    });
+    tr.innerHTML = html;
+    tb.appendChild(tr);
+  });
+}
+
+function onAnswer() {
+  var total = 0, answered = 0;
+  for (var s = 1; s <= 4; s++) {
+    DATA[s].forEach(function(_, i) {
+      total++;
+      if (document.querySelector('input[name="q_' + s + '_' + i + '"]:checked')) answered++;
+    });
+  }
+  var pct = Math.round((answered / total) * 100);
+  document.getElementById('pFill').style.width = pct + '%';
+  document.getElementById('pPct').textContent = pct + '%';
+  document.getElementById('pLabel').textContent = answered + ' / ' + total + ' respondidas';
+}
+
+function startAssessment() {
+  document.getElementById('mainContent').style.display = 'block';
+  document.getElementById('pbar').style.display = 'flex';
+  document.querySelector('.btn-gold').style.display = 'none';
+  setTimeout(function() {
+    document.getElementById('mainContent').scrollIntoView({behavior:'smooth'});
+  }, 100);
+}
+
+function calcResults() {
+  // Find unanswered
+  var missing = [];
+  for (var s = 1; s <= 4; s++) {
+    DATA[s].forEach(function(_, i) {
+      var row = document.getElementById('row_' + s + '_' + i);
+      if (!document.querySelector('input[name="q_' + s + '_' + i + '"]:checked')) {
+        missing.push({s:s, i:i});
+        row.classList.add('unanswered');
+      } else {
+        row.classList.remove('unanswered');
+      }
+    });
+  }
+  if (missing.length > 0) {
+    document.getElementById('warn').classList.add('on');
+    // scroll to first missing
+    var first = missing[0];
+    document.getElementById('row_' + first.s + '_' + first.i).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  document.getElementById('warn').classList.remove('on');
+
+  // Calculate
+  var scores = {};
+  for (var s = 1; s <= 4; s++) {
+    var sum = 0, max = DATA[s].length * 5;
+    DATA[s].forEach(function(_, i) {
+      var v = document.querySelector('input[name="q_' + s + '_' + i + '"]:checked').value;
+      sum += VALS[v];
+    });
+    var pct = Math.round((sum / max) * 100);
+    var cls, badge;
+    if (pct >= 80) { cls = 'sc-ex'; badge = 'Excelente'; }
+    else if (pct >= 60) { cls = 'sc-bo'; badge = 'Bom'; }
+    else if (pct >= 40) { cls = 'sc-re'; badge = 'Regular'; }
+    else { cls = 'sc-at'; badge = 'Atenção'; }
+    scores[s] = {sum:sum, max:max, pct:pct, cls:cls, badge:badge};
+  }
+
+  // Render cards
+  var grid = document.getElementById('resGrid');
+  grid.innerHTML = '';
+  for (var s = 1; s <= 4; s++) {
+    var sc = scores[s];
+    grid.innerHTML += '<div class="res-card ' + sc.cls + '">' +
+      '<div class="res-icon">' + CATS[s].icon + '</div>' +
+      '<div class="res-cat">' + CATS[s].label + '</div>' +
+      '<div class="res-pct">' + sc.pct + '%</div>' +
+      '<span class="res-badge">' + sc.badge + '</span>' +
+      '<div style="font-size:11px;color:#7A6E7F;margin-bottom:6px">' + sc.sum + ' de ' + sc.max + ' pts</div>' +
+      '<div class="res-track"><div class="res-fill" data-w="' + sc.pct + '" style="width:0%"></div></div>' +
+      '</div>';
+  }
+  setTimeout(function() {
+    document.querySelectorAll('.res-fill[data-w]').forEach(function(el) {
+      el.style.width = el.getAttribute('data-w') + '%';
+    });
+  }, 120);
+
+  // Insights
+  var ins = document.getElementById('insBox');
+  ins.innerHTML = '';
+  var msgs = {
+    'sc-ex': function(cat) { return 'Você demonstra forte consistência em <strong>' + cat + '</strong>. Continue cultivando estas práticas e considere servir de referência para sua equipe nesta dimensão.'; },
+    'sc-bo': function(cat) { return 'Você apresenta bom desempenho em <strong>' + cat + '</strong>, com algumas oportunidades de melhoria. Identifique as afirmações com menor frequência e crie hábitos específicos para avançar.'; },
+    'sc-re': function(cat) { return 'Em <strong>' + cat + '</strong>, há espaço significativo para crescimento. Priorize esta dimensão no seu plano de desenvolvimento com metas concretas e prazos definidos.'; },
+    'sc-at': function(cat) { return '<strong>' + cat + '</strong> requer atenção imediata. Busque apoio do seu gestor ou PMO, invista em treinamentos específicos e estabeleça um plano de ação com acompanhamento frequente.'; }
+  };
+  for (var s = 1; s <= 4; s++) {
+    var sc = scores[s];
+    ins.innerHTML += '<div class="ins-block">' +
+      '<h4>' + CATS[s].icon + ' ' + CATS[s].label + ' — ' + sc.pct + '% (' + sc.badge + ')</h4>' +
+      '<p>' + msgs[sc.cls](CATS[s].label) + '</p>' +
+      '</div>';
+  }
+
+  var r = document.getElementById('results');
+  r.classList.add('on');
+  r.scrollIntoView({behavior:'smooth'});
+}
+
+// Build tables
+buildTable('tb1', 1);
+buildTable('tb2', 2);
+buildTable('tb3', 3);
+buildTable('tb4', 4);
+</script>
+
+</body>
+</html>
