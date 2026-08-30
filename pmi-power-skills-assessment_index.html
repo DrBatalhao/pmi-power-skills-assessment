@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB Power Skills — Diagnóstico de Liderança | AB Business School</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0A0C12; --bg-2:#12151E; --panel:rgba(255,255,255,0.045); --panel-solid:#161A24;
+  --line:rgba(255,255,255,0.09); --gold:#E8B84B; --gold-soft:#F3D28A; --gold-deep:#B9862A;
+  --emerald:#2FE0A8; --sapphire:#6C93F5; --red:#FF6B6B; --red-bg:rgba(255,107,107,0.14);
+  --yellow:#FFC857; --yellow-bg:rgba(255,200,87,0.14); --green:#2FE0A8; --green-bg:rgba(47,224,168,0.14);
+  --text:#F3F1EA; --muted:#9BA1B4; --muted-2:#6E7488; --white:#FFFFFF;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden;}
+.mono{font-family:'IBM Plex Mono',monospace;} .serif{font-family:'Fraunces',serif;}
+.wrap{max-width:980px; margin:0 auto; padding:0 32px; position:relative; z-index:2;}
+@media (max-width:640px){ .wrap{padding:0 20px;} }
+@media print{ .aurora-layer,.grain,.info-icon,.bot-launcher-wrap{display:none !important;} body{background:#fff; color:#111;} }
+
+.aurora-layer{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+.aurora{position:absolute; border-radius:50%; filter:blur(90px); opacity:0.32;}
+.aurora.a1{width:640px; height:640px; background:radial-gradient(circle, var(--gold) 0%, transparent 70%); top:-220px; left:-160px; animation:drift1 26s ease-in-out infinite;}
+.aurora.a2{width:520px; height:520px; background:radial-gradient(circle, var(--emerald) 0%, transparent 70%); top:20%; right:-200px; animation:drift2 32s ease-in-out infinite;}
+.aurora.a3{width:560px; height:560px; background:radial-gradient(circle, var(--sapphire) 0%, transparent 70%); bottom:-240px; left:20%; animation:drift3 30s ease-in-out infinite;}
+@keyframes drift1{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(80px,60px) scale(1.15);} }
+@keyframes drift2{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-70px,50px) scale(0.9);} }
+@keyframes drift3{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(60px,-40px) scale(1.1);} }
+
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+header{position:sticky; top:0; z-index:100; background:rgba(10,12,18,0.75); backdrop-filter:blur(16px); border-bottom:1px solid var(--line);}
+header .bar{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand img{width:32px; height:32px; filter:drop-shadow(0 0 10px rgba(232,184,75,0.35));}
+.brand .name{font-family:'Fraunces',serif; font-weight:600; font-size:14px; color:var(--text);}
+.brand .name small{display:block; font-family:'Inter',sans-serif; font-weight:500; font-size:9px; letter-spacing:0.16em; color:var(--gold); text-transform:uppercase; margin-top:2px;}
+
+.hero{position:relative; padding:80px 0 56px; text-align:center;}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-soft); font-weight:600; border:1px solid rgba(232,184,75,0.35); background:rgba(232,184,75,0.06); border-radius:999px; padding:7px 15px; margin-bottom:28px;}
+.eyebrow::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--emerald); box-shadow:0 0 8px var(--emerald); animation:blinkDot 1.8s ease-in-out infinite;}
+@keyframes blinkDot{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+h1.headline{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(34px,5.4vw,58px); line-height:1.06; letter-spacing:-0.01em; color:var(--text); max-width:760px; margin:0 auto;}
+h1.headline em{font-style:italic; font-weight:500; background:linear-gradient(90deg,var(--gold-soft),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p.lede{max-width:600px; font-size:16.5px; color:var(--muted); margin:22px auto 0; line-height:1.65;}
+.btn{position:relative; overflow:hidden; font-family:'Inter',sans-serif; font-weight:700; font-size:14.5px; padding:15px 40px; border-radius:3px; text-decoration:none; display:inline-flex; align-items:center; gap:10px; cursor:pointer; border:none; background:linear-gradient(135deg,var(--gold) 0%,var(--gold-deep) 100%); color:#1A1305; margin-top:36px; transition:transform .18s, box-shadow .18s;}
+.btn:hover{transform:translateY(-2px); box-shadow:0 10px 28px rgba(232,184,75,0.28);}
+
+.progress-bar{position:sticky; top:57px; z-index:99; background:rgba(18,21,30,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:12px 0; display:none;}
+.progress-bar.show{display:block;}
+.prow{display:flex; align-items:center; gap:16px;}
+.prog-label{font-size:11.5px; font-weight:600; color:var(--gold); white-space:nowrap;}
+.prog-track{flex:1; height:5px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;}
+.prog-fill{height:100%; background:linear-gradient(90deg,var(--gold),var(--emerald)); border-radius:3px; transition:width .4s ease;}
+.prog-pct{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text); min-width:40px; text-align:right;}
+
+section{padding:64px 0;}
+.kicker{font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:10px;}
+h2.title{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(24px,3.4vw,32px); letter-spacing:-0.01em; color:var(--text);}
+
+.info-card{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:24px 28px; margin-bottom:24px;}
+.info-card h3{font-family:'Fraunces',serif; font-size:17px; font-weight:600; color:var(--gold-soft); margin-bottom:8px;}
+.info-card p{font-size:13.5px; color:var(--muted); line-height:1.7;}
+
+.method-box{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:26px 28px; margin-bottom:24px;}
+.method-box h3{font-family:'Fraunces',serif; font-size:16px; color:var(--text); margin-bottom:16px;}
+.method-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:18px;}
+.method-item{text-align:center; padding:14px 10px; background:rgba(0,0,0,0.2); border-radius:6px; border:1px solid var(--line);}
+.method-dot{width:16px; height:16px; border-radius:50%; margin:0 auto 8px;}
+.method-val{font-family:'Fraunces',serif; font-size:20px; font-weight:600; color:var(--text);}
+.method-name{font-size:11.5px; font-weight:600; color:var(--muted); margin-top:2px;}
+.method-pts{font-size:10px; color:var(--muted-2);}
+.method-formula{font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.8; color:var(--emerald); background:rgba(0,0,0,0.25); padding:14px 18px; border-radius:6px; border:1px solid var(--line);}
+
+/* Info icon / tooltip */
+.info-icon{position:relative; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--gold); color:var(--gold); font-family:'Fraunces',serif; font-style:italic; font-weight:600; font-size:12px; display:inline-flex; align-items:center; justify-content:center; cursor:help; flex-shrink:0; transition:background .15s, color .15s; margin-left:10px; vertical-align:middle;}
+.info-icon:hover, .info-icon:focus{background:var(--gold); color:var(--bg); outline:none;}
+.info-tooltip{position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%) translateY(6px); width:340px; max-width:80vw; background:var(--panel-solid); border:1px solid var(--line); border-radius:8px; padding:16px 18px; font-family:'Inter',sans-serif; font-style:normal; font-weight:400; font-size:12px; line-height:1.6; color:var(--text); text-align:left; box-shadow:0 16px 40px rgba(0,0,0,0.5); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60;}
+.info-tooltip b{color:var(--gold); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; display:block; margin-top:8px;}
+.info-tooltip b:first-child{margin-top:0;}
+.info-tooltip i{color:var(--emerald); font-style:italic; display:block; margin-top:2px;}
+.info-icon:hover .info-tooltip, .info-icon:focus .info-tooltip{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto;}
+@media (max-width:640px){ .info-tooltip{width:260px; left:auto; right:-10px; transform:translateY(6px);} .info-icon:hover .info-tooltip, .info-icon:focus .info-tooltip{transform:translateY(0);} }
+
+.dim-section{margin-bottom:40px;}
+.dim-header{background:linear-gradient(135deg,#1a1e2b,#0d0f16); border:1px solid var(--line); border-radius:8px 8px 0 0; padding:22px 26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+.dim-icon{width:48px; height:48px; flex-shrink:0; background:rgba(232,184,75,0.1); border:1px solid rgba(232,184,75,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px;}
+.dim-eyebrow{font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:4px;}
+.dim-title{font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--text); display:flex; align-items:center;}
+.legend-bar{display:flex; flex-wrap:wrap; gap:10px 20px; padding:12px 26px; background:rgba(0,0,0,0.25); border-left:1px solid var(--line); border-right:1px solid var(--line);}
+.leg{display:flex; align-items:center; gap:7px; font-size:10.5px; color:var(--muted); font-weight:500;}
+.leg-dot{width:10px; height:10px; border-radius:50%;}
+
+table.assess{width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-top:none; border-radius:0 0 8px 8px; overflow:hidden;}
+table.assess td{padding:12px 14px; border-bottom:1px solid var(--line); font-size:12.5px; vertical-align:middle;}
+table.assess tr:last-child td{border-bottom:none;}
+table.assess tr.unanswered{background:rgba(255,107,107,0.08);}
+table.assess td:first-child{color:var(--text); line-height:1.5;}
+.r-wrap{display:flex; align-items:center; justify-content:center;}
+.r-wrap input[type=radio]{width:18px; height:18px; cursor:pointer; accent-color:var(--gold);}
+th.assess-h{padding:10px 14px; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted-2); text-align:center; background:rgba(0,0,0,0.2);}
+th.assess-h:first-child{text-align:left;}
+
+.cta-row{display:flex; justify-content:center; margin:40px 0;}
+.warn-box{display:none; background:var(--red-bg); border:1px solid rgba(255,107,107,0.35); border-radius:8px; padding:14px 18px; text-align:center; color:#FFD9D9; font-size:13px; margin-bottom:24px;}
+.warn-box.on{display:block;}
+
+#results{display:none;}
+#results.on{display:block;}
+.res-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:36px;}
+.res-card{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:24px 20px; text-align:center;}
+.res-card.sc-ex{border-color:rgba(47,224,168,0.4);} .res-card.sc-bo{border-color:rgba(108,147,245,0.4);}
+.res-card.sc-re{border-color:rgba(255,200,87,0.4);} .res-card.sc-at{border-color:rgba(255,107,107,0.4);}
+.res-icon{font-size:26px; margin-bottom:8px;}
+.res-cat{font-size:12px; color:var(--muted); font-weight:600; margin-bottom:6px;}
+.res-pct{font-family:'Fraunces',serif; font-size:34px; font-weight:600; color:var(--text);}
+.res-badge{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.04em; padding:3px 10px; border-radius:999px; margin:8px 0;}
+.sc-ex .res-badge{background:var(--green-bg); color:var(--emerald);} .sc-bo .res-badge{background:rgba(108,147,245,0.16); color:var(--sapphire);}
+.sc-re .res-badge{background:var(--yellow-bg); color:var(--yellow);} .sc-at .res-badge{background:var(--red-bg); color:var(--red);}
+.res-track{height:5px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden; margin-top:8px;}
+.res-fill{height:100%; background:linear-gradient(90deg,var(--gold),var(--emerald)); border-radius:3px; transition:width 1s cubic-bezier(.16,1,.3,1);}
+.ins-block{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px 22px; margin-bottom:12px;}
+.ins-block h4{font-family:'Fraunces',serif; font-size:15px; color:var(--gold-soft); margin-bottom:6px;}
+.ins-block p{font-size:12.5px; color:var(--muted); line-height:1.6;}
+.next{margin-top:32px;}
+.next h3{font-family:'Fraunces',serif; font-size:18px; color:var(--text); margin-bottom:14px;}
+.next ul{list-style:none;}
+.next li{font-size:13px; color:var(--muted); padding:8px 0 8px 22px; position:relative; border-bottom:1px solid var(--line);}
+.next li::before{content:"—"; position:absolute; left:0; color:var(--gold);}
+.btn-print{margin-top:24px; background:transparent; border:1px solid var(--line); color:var(--text); font-family:'Inter',sans-serif; font-weight:600; font-size:13px; padding:12px 24px; border-radius:4px; cursor:pointer; transition:all .15s;}
+.btn-print:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+/* Academic section */
+.academic-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+@media (max-width:760px){ .academic-grid{grid-template-columns:1fr;} }
+.academic-card{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:20px 22px;}
+.academic-head{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+.academic-head .icn{font-size:20px;}
+.academic-head h4{font-family:'Fraunces',serif; font-size:16px; color:var(--text);}
+.academic-label{font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sapphire); font-weight:700; margin-bottom:4px; display:block;}
+.academic-card p{font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:10px;}
+.academic-cite{font-size:11px; color:var(--emerald); font-style:italic; line-height:1.5; border-top:1px dashed var(--line); padding-top:10px; margin-top:4px;}
+.academic-cite + .academic-cite{border-top:none; padding-top:0; margin-top:4px;}
+.academic-tier{font-size:10px; color:var(--muted-2); margin-top:6px; display:block;}
+
+footer{border-top:1px solid var(--line); padding:36px 0; position:relative; z-index:2;}
+footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+footer .f-brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:13px; color:var(--text);}
+footer .f-brand img{width:22px; height:22px;}
+footer .f-brand .f-names{display:flex; flex-direction:column; gap:2px;}
+footer .f-brand .f-prof{font-family:'Inter',sans-serif; font-weight:400; font-style:italic; font-size:11px; color:var(--muted);}
+footer .f-note{font-size:11px; color:var(--muted-2); max-width:440px; text-align:right;}
+@media (max-width:640px){ footer .f-note{text-align:left;} }
+.brand .name .prof{display:block; font-family:'Inter',sans-serif; font-weight:400; font-style:italic; font-size:10px; color:var(--muted); margin-top:2px;}
+</style>
+</head>
+<body>
+
+<div class="aurora-layer"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div></div>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtwAAALICAYAAABM7ifkAAAmxUlEQVR4nO3d23qbyLYGULK/vP8rZ1+4veLYQgJBVc3DGFd91zLMw08ZK9sGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQ3K/VHwAgoT+rP8AOMx0gIMMZ6C5qeJ7NPgAYxIAFuhGwj7MjAG5gmAKVCNPz2B8ABxmYQHRCdD12D9CKoQdEJGT3YQ8B5Rl0QBRCdm/2EVCWAQeMJEQziv0FpGFgAXcTspnJHgPCM6iAuwjarGSfAWEZUMBRAjWZ2XfAMgYQsEfApiq7D5jK0AEeEbbpwA4EpjBsAOEafrIfgdsYKNCLcA3vsS+Bt/3f6g8ATCNsw/v0D/A2T+xQn6AA97I7gVMMDahDsIa17FTgIcMB8hO0IQ57FfjBO9yQm7ANsehJ4AdP4pCDJQ752bnQlOaH2ARtqMfuhWY0PcQkaENt9i80ouFhPeEa2DY7GcrS3LCOoA08YjdDMb6lBABi8TAOxXiKhrksUuAMexoK0MgwnpAN3MHOhqS8UgIAOXh4h6Q8LcM4liMwiv0NiWhYuI+ADaxin0NgGhSuE7SBCOx0CMo73HCNsA1EYR5BUJ6G4RwLDcjEnocANCIcI2gDmdn3sJBXSuA1YRvIzhyDhTzxwmOWE1CZ/Q8TaTj4S8gGupIHYCCvlMAHYRvozAyEgTzR0p0lA/CXXAADaCw6ErIBjpET4AZeKaEbYRvgODMTbiBw04nFAXCe2QkX+VUR1VkUAPeSHeAkTUNVgjbAWDIEHOSVEioStgGAMDydUoWQDbCOPAFPOOGmAmEbYC1zGJ4QuMnOkAeIwTyGHX4FREaGOtFEmqX6gygi9QUspRnIRJBglQqzUv+wUoUegrdpALIQFjjLfBtDL/IuPUlbip/oLHeOMs/W0accpU9pSeETlQXOEWZYPHqXo/QvbSh2IrKw+WRG1aTH+aTHaUGhE41FjLnUi57vTb/TgkInCkuXbTOTutL/6H1KU+BEYNn2ZP6wx0zoyUygLMVNBJZrXWYMI5gZdZkZlKSwWcXCrM98YSQzpDbzg1IUNCtYlHWZKaxgptRlplCCQmY2izE/c4NMzJz8zBzSU8TMYunlZ16QlflTgxlEWoqX0Sy6GswKKjCPajCPSEfRMpLllot5QFdmVS5mFekoWkaxwPIwB+CDuZWHuUUqCpY7WVa56H94zCzLxSwjPEXKXSyo+PQ7vM+Mi8tsIzxFyh0sorj0ONzPzIvJvCMsxckVlk5s+hvGMf9iM/8IRUHyLssmLn0Nc5mHMZmFhKEYeYflEocehnjMyBjMR8JQjJxhicSifyEu8zIW85KlFCBHWR5x6FvIw+yMw+xkGcXHERbGWvoU6jBP1zJPWULh8YzFsJb+hLrM13XMVqZTdOyxDNbSm1CfObuWOcs0io1HLIG59CHwyfydy/xliv9b/QEIx7Cfy7AHvjIT5rLzmEJj88nQmU//Ac+Yy/OYxwylwPhksM+h54CzzOc5zGeGUVxsm2E+g14DrjKrxzOrGcI73BjgAPDBTmQIT3J9GSpz6DHgbub3eGY3t1JQfRnY4+grYBazfByznNt4paQnA3ocAxqYycwZx67kNhq1F8NjLP0ErGK+j2W+c4kC6sMwHkMPAdGY9/cz67nEKyU9GL5jGMBARGbT/exRLtGUtRkQ4+gdIAN74H7mP6cpmtoM2vvoFSA7O+E+dgKnKJi6DNZ76BGgErvhPvYDhymWegzT++gPoCq74j52BS8pkloM0Ov0BNCN3XGd3cFTvqWkDgPzOgMT6Mjsu84O5ilNlp8mv4deALqzT66zS3hIYeRnQF6jBwD+Za9cY6/wg6LIy0C8Ru0DPGfPvM+O4R/e4c7JELzGIAR4zax8nz3NPwTufDTxNRYIwHFm5vvsa/5HI+Wied+n1gGusYPeY//ghDsRg+59hh3AdWbpe+xvNE8SmvV9ahzgXnbS++ykpn6v/gAwiKEGMMbX+Sp8wwFCSWwG2XlqGmAuu+oce6oh73DHZYCdZ4gBzGf2nmO/NyRwU4WBD7COGXyO0N2MBolJIx6nhgFiscOOsb8accIdj0EFAPX92ez8NgTuWDTecb82pwMAEZnN8I2miEXgfk3NAuRhrx1jtxXnhDsOQwmAagTJY2SA4jTCeprsGLUKkJddd4xdV5QTbjIwgABy83c3x3gwKUrxr6WxXlOjAPXYf8/ZfcW4oWsYNK+pTYC67MFj7MIifq/+APCAAQNQ29c5L3xTnmAzn8GyTz0C9GQ37rMbC/BHk/P4F6WeM1AA4CfZoQAhZw7Nsk8NAvDJvtxnXybmhJuVDA8AvrIX9nkYSUzgHstrJABwjtC9T6ZISlGPoyn2qTsAXrFH99mjyTjhZjZDAoAj7It9HkaSEbjH0AiPGZ4AnGFv7JM1ElHI91L8+9QaAO+yX/fZrwk44WYGwwCAK35tdskeDyMJCNz3UfCPGZAA3MVOISWB+x7C9mMGIwCM52uIgxOIrlPgP6krAEazfx+zgwNyws3dNDoAM9g3pCFwX+Pp+l+GHwAz2Ts/ySYBCdzvU9D/MvQAWME3mBCeAn2PsP2XGgIgEjv6g/0ciBNurtDMABCTB49ABO7zFDAAxOUwiHAU5XkCt7oBIAc7284OwQn3ORpX4wJAJrJLAAL3cQoWAHJxSPRBhllM4D5GoX4wuADIxu5iOYEbAKhO6HZ4uJTA/ZoC/WBYAZCZPcYyAjdHGFIAkN+fzUHiEgL3c4pS2AagDjuNJRTePmG7R324z5BXhxnFGGa//pnKxX6seyN2qYvu9xkq6jK/uK77DtArE3mlBIBK/mzeU+WY7oFTj0zUvdi+U3y9asL9Brat19zjp+67QP1P4CL/1b3htq1fPbjnwHfd5iAfuu8DdT+YV0r4pNkAvI7SlR3IUArsr84DtmMddL7fwHkd52Q33feCGh/Ixf3Qucm61kDnew5c13V2dtB5P6jrQbxSorEAOK/z7qiu825U14N0D9ydC6vzQAG4g/e9qUhND9A5cCsoAO7gu7/r6X4opZZv1rWgOhdS13v+XecaAMYyZ2vpvC/U8k06nnBrHABG6rxngAc6Bm4AGO3P5lWTKjofVqndm3QL3J0Lp/PAAFit8/6pwA7lkm6Bu6Nfm0EBEIHQnVvXXapub9CleDoXS5d7fFbnmgDiMKPz6bo/1OoFTrhr0xwAsXUNb+SjVi/oELi7FoiwDZBD1z2VlVc1Oa1D4O7IIADIRejOx67lMIEbAGLwFYJEpz7fJHDX44kbAOawczmkcuDueFKg8QHy67a7suu2e9XnGyoH7m66NTxAZR0PjTLrtoPV5klVA7dCAKAC+wwKqBq4u+n2ZA3QidCdQ7ddrC5PELgBID6vmOTQLXRzUMXC6DSQKt6/WTrVCVCL2R9ftx2jJl+odsLdqcAVN0BPnXYdlFApcBtAAHRh58XmUIx/VArcnWhkIlCHsJbQTRRq8QWBOx8hhwjUIcQg6MT1azMr+U+VwN1l4GhcAL7rsgOJTR0+USFwu8Ew16+d/wbW8bWBcXWak2pwR/bA7cbCXJ0WB2RkL0JA2QN3J4IOq+3VoNoEeK7TnPTQ90DmwN3phnZqVHJSoxBHp/2YiTnZWObA3YUGBeAsoRsCEbgBoCahO54uh2hq75uMgbvTX2J3aUziO1KL6hXi6bIviUftfZExcHchvABAPZ3+QRyh+z/ZAneXG9elEclBPUJuXXZnNmZrI9kCNzDX2YVggUBMQjcsJHADdxO6ISahmxXU3SZwRySsAEAPdn4TmQK3JyTIwxKBmOxSVmhfd1kCd5cbJaQAMFqnr9fNoMvub11zWQJ3B10ajjzUJMAc5m1xGQJ36yciWMTwh/rsV5gkQ+DuQLghkrvqUV1DfEJ3HB1mZtt6E7iBkTosEMiubQiCWQTu9QQSAFYTumOQCYqKHLg7/BW1xqIDdQ5wXPWZWT3bPRQ1cHe4GdUbipzUJQCjdch5/4gauIH5hG3orV0ICsw8LkbgXkMjEc3omlTzkIPQzSytak3gBgC+ahWEAnNQUYjAPdevTQMRz6yaVP8A55iZRUQM3J6sAQA+VA7dbTJftMBd+cJXbhgAaqm8j4mlRa1FCtwtLjgEsuoVDw+fkIO9zCzlay1S4K5MwAAA3iVHJCdwj6dJiGh1Xa7+/wPHlD95hBmiBG4NDf0I3QDH+aanxKIEbgAA+ip9+Lo6cP/Zal9gT6IAZFd5T2dUOVuUrbXVgRuYL9KwjvRZAFivZOheGbhLXtAvBAkiUpfAO6rv7Gy8z52ME+4xNAERqUvgCqEb3iRwA6t5EADgq3IPdwL3/YQHOE/fAFDWqsBd7skFuEzohvjs71gqz81StbYicJe6gAAADFEmM84O3GUu3I7KT5rkpjYBajLfE/AO930UPACwggwSnMAN9RnEALCQwH0PgYaostVmts8LHVV/PRRuJ3AD0QjdEJ/QHU/V2Vmi1gRuIKKqiwOAhmYG7hJPKA8IBgAA7HLCDXV5GARGqnqQllnVuZ++1mYF7vQXakfVwgYAcqqaTVJnyRmBO/UFeqJqQVNDhfqs8DMAgFdKoCBBFaC3qnsg7SGuwA1EVnVpANCIwA21VAyoFX8mABoZHbjTHv2/IAAAAHCIE24AgHocDgYicJ+ngGE+fQcxVf1NNnGlrLmRgTvlBXnB0icy9QmsUHHfV1F1L6SruVGBO92FgOSqDlUArrEfAvBKyXEKlqi61Oavrc/PCtk4aGO2VDUncAMAwEACNwAADDQicKc64gfS8VoJwDnm5mJOuCE3QxQAghO4jxFqiEhdAnCUnbGQwP2aAiWi7nXZ/ecHeEe12ZnmNWaBGwCArFKE7rsDd4of+oRqT4JQif4EIIU7A3e1sA3EJ3QDED6DeqUEAAAGErgBAPrwm8EF7grc4Y/yoRDDEgASccINAAADCdz7nCISza9NXT7imgCcY25OJnA/phAhFz0LcI65OZHA/ZMChJz0LkBfof+eUOCGHIRJAEhK4AYAoIKwp9x3BO6wPxwAALsq/vY0ZC69GrhD/lBQTMWBOIprBUA4XimB2ARIAEjuSuCueLot3EB+vq8coLdwGdUJN8QlNAIwml0zgcANANCb0D2YwP2XYoNa9DQAIQjcHyxmolGTAMxk7wwkcEM8ht59XEsAlhO4IRYB8X6uKQBLCdwAADDQu4E73PcbAjzhlBugl1BZ1Qm3RUwcahEA7hMmdL8TuMN8eChE2AaAopxww3rC9hyuM8Bz5uQgZwN3tdNthQW96HmA56rNyRDZtfMJd7WCAgC4g4x0s86BG+jJIgFgqq6B28IFAGCKroEbovDwBwDFCdwAwFUOD+AJgRvWsaAAoAGBG9YQttdy/QGeMydvdCZwh/geQ4CbWCZwD70EL3Q84TYY2DZ1wAd1AMBwHQM3rCbkAVWYZ7W5vzfpFrgVDgDAcRWy0/LXorsFbgAA+lkauo8G7uVPBjeo8IRGfuowHvcEgKGccMM8gl1c7g0AwxwJ3BVOt2E1gS4+9wigtmWZ1gk3AAAMJHADAMBAAjfAX14rgeP0Sx/u9UWvArf3t+E6gwoAGnPCTVezHiaFbaAisw1OELgB/iVIwHN6BE4SuOlqxsKwlPJy7wC4TZfAbXkCALBEl8ANcJYHdYC/qszEJV8IInADAEdVCV0wVYfAbTiwgroDoBq77U0dAjfMZiABQFzTXyt5Frgr/KM3gg+zqbla3E8ALtsL3BXCNsAdhG74oBeoZGrW9UoJAPCKsA0XCNwArwkbAB/MwzcI3HAfQwioyGyDix4Fbu9vAwBQ3bTM64QbAAAGErjhHn7lWp97DMBbBG66uvPXSIIYUJX5BjcQuAGOEz7oRL3DTQRuuMZC6sc9pwN1DjcSuAEAYCCBGwAABhK4Ac7z63YqU99ws8qB28BgNDUGVGOuwQCVAzeMZCmhBqhGTcMgAjecZynxSS0AHZl9JwncAIAABQMJ3ADQm7ANgwncANcIK2SmfnmX2jmhauBWBIyitgCgjj8z/idVAze88k5wFrbZozbISN3CJN8D95SUP5gBwgjqilfUCJmoV5jICTcA9CJsw2QCN7xmOXGUWiE6NcqdqtTT8Dc8BG4A6KFKOIJ0BG54zoICKjDLYKGvgbvCH0zCnSwo3qFuiEZNwmJOuAHuJ+AA8D8CN8AYQjcRqEMI4PfqDwBBWVLPfX0FzbUCgCcEbuAsf+8B8XkQhkC8UgJcJYBDLMI2BCNwA2cI1wBwksANPzkdekzYPk8tMdOvTc1BSAI3/MuyAjIyuyAwgRs44tXpttPvfYIQQHMCN/wlGF0jdO9TWwCNCdzAnYRuWEPvQWCfgbtKozpFgvtVmQ9QnV6FoJxw09mvnf/mLwv8PmqMGf5s+hbCEbjpztdoARUJ3RCIwA3seXdhW/T7PNwxk9NuOG5or1QL3AYLxKAX9wndzCZ4w2LVAjcQhwUPsehJWETgBh6xmMdyyg3QyO/VHwAAmObrw7QHP5ik2gm34QHXOd2GHvQ6TFItcAPXWMDQi56HCQRu4NOIxWuZ7/MbOaLwLSYwmMANjGaR7xO6iUSvwiACNzCDRQ456FUYQOAGts2SXckpN9GYB3AzgRuwXAFgIIEbepsZtgV7AFoSuAGA73xzCdxI4AZYz3vcRCV0ww0EbmAmyxuAdqoFbsscjlvVL/r0MafcRKVn4aJqgRs4ZvUCXf3/j0roJirvdMMFAjf0Y2kCwEQCNwBwlAd2eIPADRCL10qITuiGkwRu6CXSooz0WYBz9C+cIHADK1nakJf+hYMEbmA1S/snr5UAFCJwQw++0isfoZsMzBU4QOAGAK4QuuEFgRvqswzzcspNFuYMPCFwAxFY1gCUJXADUQjdkJsehh0CNxCJhQ3ACkNf4fsM3FXeE6zyc8BdBNj8zDUy8Y1I8IATbqjL0qtD6AZIrFrgFjDgQ+ZeyPzZRxK6yUQfwxfVAjcAEIPQDf8RuAGAUYRu2ARuICZLGurQz7QncEM9VZZblZ/jTt7jBkhI4IZahNT6hG4y8nWBtCZwQx0Vl1nFn+kOQjdAIgI3ADCLh2haErgBAGAggRsAAAb6Gri9EwiQh5kNkIQTbqih8nuRvt0AICaz+SCBGyAvp9xkJKTRjsAN+XVZXl1+zrOEbjLSz0QyfI5WDNyamE7UO5CV+UUb3wO3kxIAALqYkn0rnnADdOOwBJjNbyhOqBq4FQEddKzzjj/zUUI3QFBVAzdAR0I32XiIpgWBG3LqvKQ6/+xQkZ6mPIEb8rGcXINnnHKTkZ7Oxf06SeAGAICBKgduT19UpK4BIJnKgRsAAJYTuIGsnPbv8x43QCACN+QhYP7kmuwTuslGPzPbtDkpcEMOFtE+12af0A0QgMANAAADCdwQnxNcoAvzjpIEbgAgEqGbcgRuoAILGoCwHgVuf2QDcQiSXGWmk5HZRylOuIEqLOh9QjfAQgI3xCVAnuea7RO6gTuYs28QuCEmAw0AitgL3E5CgKw8rAAQyrMT7gqh2+IFAOC7qTnXKyUQjwdFACikQ+AWXshEvTJShd9cAutU2VHTZ2GHwA1ZVBlkAMAXAjdQkYeXfU65yUIfM8KSGdglcGta6Eff7xO6gbPM1Au6BG6IziAbw3WF3PQwJQjcAAAwkMAN6znBYQWvlZCFGUl6rwK3gQxjWSTjucYALOWEG6AvhyrAEQ4uLhK4YR0DbJ4/m+sNwCICN0BvTrkBBjsSuA1jgNrMeaCDZbPOCTes4fWGNVx3AKY7GrgrnH5YtEShFgGgESfcQDceeAD6WXp43C1wW7SspgZjcB9+qvCbTICQugVuAPYJ3cB3FQ4ols+2M4F7+Ye9SYXCARilyqwHrpOZbuKEG+YxuGJxPwCYQuAGAOA7hxI3ErhhDoMLAJoSuGE8YTsu9waA4QRuoDuh+yd/OAlwI4EbgEeEboCbdA3cTrSAr8yEx4RugBt0DdwwiyAHAOuEODg4G7hDfOibCEIAAD/JSDfrfsKtoBhJfQGQjd01wDuBu9IpN4xiYOXjnj1m5gNc1P2EG+AroRvorNoMDHNg8G7gDvMDADDcr83cB3IJNbOccNd7mgMAIBCBG+CvUCciANTwe/UHgKJmBLc/k/4/8OnX5reCAKc54Ya8hG0A7uJheiCB+4MiAzjGgx7ASQL3X0I3wDFCN9QiAw0mcAMAUEm4QwGBG4B3hFtowFucbk9wJXBXHLaKDgCAW1094a4YugEA4DZeKQEAoIqQh8F3BO6QPxgAw5n/QCRhZ5ITbgCuCLvggJf87dokAvdPig/gHKEbWC30HBK4HxO6AYDKZJ2JBG4AgF6E7ckE7n2KEQCAy+4K3KHfmwFgOHsAYIcTbgAAGEjgBuAuTrkZQV3dyyuzC9wZuDUEAHYBMFv4uXP3CXf4HxgAgDJSZE+vlDzn1y4AAFwicL8mdAPAGilOLxOplmnS1IfADcDd0ixBaKRa2E5F4D5GkQIA8JYRgdvJBgB2AVepIcpwwg3AKAITxOA39YsJ3AAAMJDAfZynQ4DznHID7Y0K3AYsAACjpMqaI0+4U10IAICC/IY+AK+UnKNoAQDWSneoK3CfJ3QDnJNuOUIRFTNLynkyOnCnvCgA3M4+4Az1cl3FsJ2WE+73KGIAAA4RuAGYxakl0NLv1R8AAOA/HsooacYJt+YBAJin6quvaTOlV0reV7WYAQC40azAnfaJ5AWhG+CcqvsAoqiaTVLPjpkn3Kkv1BNVCxtglKr7gGvUxXVVM0n62vBKCQArpF+gAEcJ3AAAMJDADQCs5jce11V9naQE38N9jz+bYZGVAcVoZgPA+0rM0Nkn3CUu2g7BLR/3jBn+bGptT+WdwHHq4DozJjivlNxLwefhXjGbmgNGMFsSWBG4PcmymuEEcdgJvbn/PFOmPladcJe5gKQjbLOS+nvMTgC+KzUXvFICAJCTh/gkBG46MZgAIL5Sp9vbJnCPINQBwGvlQhXsWRm4Kzea0A3sMR8eq7wT+Mn9vs4sScQJ9zgaAdhjPtCZsH2dGZLM6sCt6ZjFcIL47AR4rfo+KzkHVgfubSt6YQml+nAiJ3UJ8K+ymTBC4K7MQl3PPYBcyi5ctm1zf9lXujaiBO7SFxkA4AYOkZKKErgr0xzAHvPhMYcwNbmv15gXiUUK3JUbUZOs4boDxFB5x89QfZ+Vr49IgXvbal/w6s0CvMdseKzyPgCaiRa44S5CDJmo18eE7hrcx2uqz4cW9RExcFe+8NWbJgrXGYAKqu+zypnvHxEDd3XVmwfgTm0WckG/NvfvCnmhEIF7DU0EfGcuUImgzSutakTgphqhBepptZiBeqIGbsMVgK/shTzcq+scHhUTNXBvW/2G1UzAd+YCmXlnm6Pa1UmGH7j6AspwDzKoXif0Yi7s0+txqdvrOtR3yzqJfMLdRYfmAgBoS+AGiMeDONm0PLW8mb4vTOCmAkMK+hDs4nFPOKptrWQI3B1ujsAIQEYddjRcliFwb1uPhha6AaAnGaC4LIEbAD51OITJwH24R5ew3bpesv3wHYoy2z1ZqUM9gJmwzwxYS21e16WG29fK79UfAABIpX14grO8UhJPl6fdq1wnulDrRCJsc5aa2fIF7i43zYIFeK3LTqAmu76RbIG7E40IQCQecO5jxzeTMXBreAwqgHl+bXbvnTrtMHXzn4yBe9v63MBOTXmUa0JH6n5fl30A2ejNL7IGbnoSOuhM/e+z2MdxbXmHuvkmc+B2MwFgDK+RjOHBuanMgbuLP5sGBT6YBfuEQ6LTv40J3Hl0b9TuPz/ALB5e7tdph6mfB7L/S5OfN7VTIXfk/gKMJyjBIE64AXLxAAq5dOlZ7/0/USVwd7nBHd/n7vbzAu/rsgtGcO3GsMPYtq1O4O5GA0NvZsA+wfEcp5Lj6FP+R+AGyMky3ydAHuM6cRe19EKlwN3tZndYth1+RgDqsb/4R6XAvW39QjfQm6XOO7xGwp3U0gHVAve29brxlZdt5Z8NYAVBe45O+0s9HVQxcHdTsbEr/kzAXILAX4L2PJ32l5o6oWrg7lYEnRoc+FfHrwvluG77cCV9yK6qgZu8DCzgLp3DplNtCKR6M3YMb9nvacd7BnfJ3v+jdJsr6mCubvW1bWrstOon3B0LomPjA/Ch495bqePOVWNv+L36A8AXHQcXwB2EIGZQZ2+qfsK9bT2LI2NwzfiZASLouOcisLc4rEPg7so3F0A/+v6xyoG08s8WlT7jtC6vlPzaNEdk7g3AcUI2K6i7CzqdcCsUoAsPsT9V2QFVfo6suvaWuruoU+Duyq++AD4IDVzRdZfqmxt0C9ydi6broACowD9ks5YdyiVd3uEmLkMMYJ+QzUrq7ybdTri3rXfxRAu30T4PUF+mHZDps1ZmV3FZx8C9bb2HWJTBEeVzQFV6LC+vj8TRuY/U4I26X0yNtE7naw8zre71iKLNH/copmh1MpOavFnXE+5PnQuq8yABiMBJdlydd6SaHKB74AaornNw2BMh6K7+/wMTafi/ui6lFTXQ9VrDKmb9YzNmkWufT9cdpVYHcsJN18ECnejzx0YGjAin6JynVxhC4P6r82CcOWAMM6C6zvsks877Sc0O5h+++devrXfDjebaApUIKXXYTwxlWDzWtfFG10PX6woRmPf7jswm16+2zvtJbU/ghJuvPgeO5gMwCzvoHLS3TY1P40Lv69yEM+qi8/WFWcx42Nd9D5kPEznh5pE/2/hG1OgAQAtCz3Pdn363TY0AUIvdbrdP52sBn1OQAFCHsC3bLCFwv9a9MA0nAKihe6ZZRuDmCKEbgOzsMpbxpHOcRlUvAORjf3+wwxdywn2cQjW0ACAjGWYxgfscBSt0A5CHnSW7hCBw8w4DDIDI/mx21bYJ22EI3Ocp3g8GGQDAAQI3AFCJAyHCcVr7Pg39QQ0BEIG9/C/7ORA34xrN/ZdaAmAV+/hfdnIwXim5RkEDAJHIJgH9Xv0BKOPzdEGjAzCLk21SEI7uoeF/UlsAjGT3/mT3BuWVknsocACYR9j+169NFglN4L6PQv+Xf3QAgBHsFtIRuBnNYATgLnbKTw78EnCTxjAQflJrAFxht/5ktybhhHsMDfCTQQnAu+yQn2SNRNyscQyHfeoOgCPs0sfs0WSccI+jGfYZoAC8Ylc8Jl8k5KbNYWg8pv4AeMTefMzeTMoJNysZqAB8Zzc8Jmwn5ubNY4DsU4cA2JP77Mnk3MD5DJTH1CJAX3bjPvuxAK+UzKdxHjNsAXoy//fJDEW4kWsYLs+pS4D67MLn7MJCnHCv8WvTSM8YwgB0JiMUI3CvpaH2Cd0AdZnx+2SDgn6v/gDwxOdANnwAahC0aUmQicMQek6tAuRmz71m1xXlxsZiGD2nXgFyst+es9+K80oJmXjFBCAXQRs2wSUiw+k49QsQk112nF3WgG8pAQDuJGzDN56qYjKszlHHADHYX+fYX0044Y5JA55jwAOsZxafY9c3InDHpRHPMegB1jGDz7HjmxG4qcTAB5jrz2b2wkuesHIwzM5T2wDj2EvvsZuacsKdgwY9zzIAIBK7vDH/8A2V+YdyAO7lMAPeIIjkY9i9T70DvMfuucb+aU4B5GTwvU/NA5xj57zPzmHbNu9wZ6WB32dxABxnZr7PruZ/vMNNR97tBtgnZMPNBI78DMZr9ADAX3bKdfYKP3ilJD+NfY3lAvDBPLzOTuYhhVGHQXkPPQF0Ynfcx/5gl+KoxeC8j94AqrMz7mFf8JIiqcsgvU5/AFXZEfewJzhEodRlmN5HnwAV2Av3sRc4RcHUZrjeT88AmdgDY9gFnKJgejBw76VvgAzM/nuZ/bzN1wL2YEjcyxIDAA4TxHoRFMfQR0AEZvw45jyXKKCeDOUx9BOwirk+hrnOLbxS0pMBMoaFB6xg9oxhV3Kb36s/ABTzdfEZ1sAIAjYkIxBgcI+nz4C7mNnjmdnczislGCzjWZDAHcyS8exEhlBYfDLI59BzwBlm8zzmM8MoLr4y2OfRe8ArZvI8ZjJDeaWErwyceSxS4BkzYh67j+EUGd8Z8vPpQ+CTGTyX+csUCo09hv4aehL6MW/XMG+Zxisl7DGI1rB4oRc9v4Ydx1QKjlcsg3X0J9Rltq5jtjKdouMIiyEG/Qo5maFxmKMsofA4w9KIQd9CHuZmDOYmSylA3mGBrKd3IT6zMgbzkuUUIe+wRGLSz7CGmRiXuUgICpErLJmY9DXMYw7GZA4SioLkDhZOPHobxjP74jH7CElhcheLJza9DteYcfGZc4SlOLmThZSDvodjzLQczDTCU6SMYlHFpvfhOTMsPnOMNBQrI1lYeZgFdGde5WJmkYqCZTRLLC/zgarMpdzMJtJRtMxiweVlTlCJWZSXWURaipeZLLrczAuyMnvyM39ITQEzm8VXk1nCamZLXeYL6SliVrEcazJTWME8qck8oQzFzGoWZT3mCrOYHzWZIZSjqInA0uzJ/GGPmdCXuUBJCptILNm+zCK2zQzozAygNAVORJZuX2ZST3q+Lz1PC79XfwCAL44ELws6H4EaaM3iIjJLmlfMsHj0LUfpX9pQ7ERneXOEWbaeXuUo/Uo7ip4MLHLOMtvG05e8Q2/SksInC8ud0brPQz3GaN17jMYUPxkJBsxSdUbqIWap2kNwikYgK4GBCCLOUL1BBBF7A5bREGQmWADEI1vAN5qCSgRwgHVkCtihOahG6AaYR46AA/5v9QeAmxn+AEAowgmVOe0GGEN+gBM0DF0I3wDXyAzwJs1DJ0I3wHmyAlykiehI8AY4Rk6AG2gkOhO8AX6SDeBmmgoEb4BtkwlgGF8LCJYMgDkIA2kw+MmJN9CBDACTaDZ4TvgGqrH7YTKvlMBzFhNQiZkGC2g8OMeJN5CNXQ+LaUJ4n/ANRGW/QyBeKYH3WWhARGYTBKMp4T5OvIGV7HQISnPCGMI3MJodDkl4pQTGsAiBkcwYSETDwnhOu4G72NuQkMaFuYRv4Cy7GpLzSgnMZXECZ5gZUIDADfNZoMARZgUUoZkhBq+aAHYyFKW5IR7hG3qxi6E4r5RAPJYv9KHfoQGNDjk49YYa7F1oSONDPsI35GHPAgYBJCZ4Q1z2K/A/BgLkJ3hDHPYq8IPBADUJ4TCW/QkcZmBAbYI33M/uBE4xNKAHwRuuszOBtxgegDAOH+xEYAjDBfhK+KYjuxAYypABHhG86cAOBKYwbIB3CORkYc8ByxlEwFXCN5HYa0A4/w9X+jRK9Ska2wAAAABJRU5ErkJggg==" alt="AB">
+      <div class="name">AB POWER SKILLS<small>AB Business School · Diagnóstico de Liderança</small><span class="prof">Prof. Dr. André Batalhão</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="progress-bar" id="pbar">
+  <div class="wrap prow">
+    <span class="prog-label" id="pLabel">0 / 76 respondidas</span>
+    <div class="prog-track"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+    <span class="prog-pct" id="pPct">0%</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AB Business School · Diagnóstico de Liderança em Projetos</div>
+    <h1 class="headline">Potencialize suas <em>Power Skills</em></h1>
+    <p class="lede">Um instrumento de autoavaliação da AB Business School para identificar seus pontos fortes e oportunidades de crescimento nas quatro dimensões essenciais de liderança em projetos, informado pela pesquisa Pulse of the Profession® 2023 do Project Management Institute.</p>
+    <button class="btn" onclick="startAssessment()">Iniciar Avaliação →</button>
+  </div>
+</section>
+
+<main id="mainContent" style="display:none;">
+<div class="wrap">
+
+<section style="padding-top:0;">
+  <div class="info-card reveal">
+    <h3>Como utilizar esta avaliação</h3>
+    <p>Este instrumento é composto por 76 afirmações que indicam com que frequência você demonstra cada power skill. Não há pontuação mínima — como profissional de projetos, busque melhoria contínua. A autoavaliação exige honestidade. Se desejar, peça a colegas que também avaliem suas competências e compare as perspectivas.</p>
+  </div>
+
+  <div class="method-box reveal">
+    <h3>📐 Como os cálculos são feitos</h3>
+    <div class="method-grid">
+      <div class="method-item"><div class="method-dot" style="background:#2FE0A8"></div><div class="method-val">5</div><div class="method-name">Sempre</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#6C93F5"></div><div class="method-val">4</div><div class="method-name">Frequentemente</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#FFC857"></div><div class="method-val">3</div><div class="method-name">Às Vezes</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#F5A25D"></div><div class="method-val">2</div><div class="method-name">Raramente</div><div class="method-pts">pontos</div></div>
+      <div class="method-item"><div class="method-dot" style="background:#FF6B6B"></div><div class="method-val">1</div><div class="method-name">Nunca</div><div class="method-pts">pontos</div></div>
+    </div>
+    <div class="method-formula">Pontuação % = (soma das respostas ÷ pontuação máxima possível) × 100<br><br>
+    Exemplo — Liderança Colaborativa tem 20 afirmações. Se você respondeu "Sempre" em todas: 20 × 5 = 100 pontos (máximo). Se sua soma for 72 → 72 ÷ 100 = 72%<br><br>
+    Classificação: ≥ 80% Excelente · ≥ 60% Bom · ≥ 40% Regular · &lt; 40% Atenção</div>
+  </div>
+</section>
+
+
+<div class="dim-section reveal">
+  <div class="dim-header">
+    <div class="dim-icon">🤝</div>
+    <div>
+      <div class="dim-eyebrow">Dimensão 1 de 4</div>
+      <div class="dim-title">Liderança Colaborativa
+        <span class="info-icon" tabindex="0">i<span class="info-tooltip">
+          <b>Conceito</b>Liderança colaborativa é o estilo em que o gerente de projetos compartilha poder de decisão com a equipe e as partes interessadas, em vez de concentrar autoridade — construindo confiança, transparência e senso coletivo de responsabilidade.
+          <b>Por que importa</b>Segundo a PMI, colaborativa é a power skill mais associada a projetos bem-sucedidos: equipes com liderança compartilhada relatam maior senso de propriedade sobre o trabalho e melhor desempenho, especialmente em setores intensivos em mão de obra.
+          <b>Referências</b><i>Pearce, C. L., & Conger, J. A. (Eds.). (2003). Shared Leadership: Reframing the Hows and Whys of Leadership. Sage Publications.</i><i>PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</i>
+        </span></span>
+      </div>
+    </div>
+  </div>
+  <div class="legend-bar">
+    <span class="leg"><span class="leg-dot" style="background:#2FE0A8"></span>Sempre (5)</span>
+    <span class="leg"><span class="leg-dot" style="background:#6C93F5"></span>Frequentemente (4)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FFC857"></span>Às Vezes (3)</span>
+    <span class="leg"><span class="leg-dot" style="background:#F5A25D"></span>Raramente (2)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FF6B6B"></span>Nunca (1)</span>
+  </div>
+  <table class="assess">
+    <thead><tr><th class="assess-h">Afirmação</th><th class="assess-h">Sempre</th><th class="assess-h">Frequent.</th><th class="assess-h">Às Vezes</th><th class="assess-h">Raramente</th><th class="assess-h">Nunca</th></tr></thead>
+    <tbody id="tb1"></tbody>
+  </table>
+</div>
+
+<div class="dim-section reveal">
+  <div class="dim-header">
+    <div class="dim-icon">💬</div>
+    <div>
+      <div class="dim-eyebrow">Dimensão 2 de 4</div>
+      <div class="dim-title">Comunicação
+        <span class="info-icon" tabindex="0">i<span class="info-tooltip">
+          <b>Conceito</b>Comunicação eficaz é o processo de transmitir informação com precisão, adaptando estilo e canal ao público, e de escutar ativamente para verificar compreensão — não apenas emitir mensagens.
+          <b>Por que importa</b>A teoria matemática da comunicação, criada para redes de telefonia, se tornou a base conceitual de todo modelo moderno de comunicação organizacional: toda mensagem tem um emissor, um canal sujeito a ruído, e um receptor — e falhas em qualquer um dos três pontos comprometem o entendimento.
+          <b>Referências</b><i>Shannon, C. E., & Weaver, W. (1949). The Mathematical Theory of Communication. University of Illinois Press.</i><i>PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</i>
+        </span></span>
+      </div>
+    </div>
+  </div>
+  <div class="legend-bar">
+    <span class="leg"><span class="leg-dot" style="background:#2FE0A8"></span>Sempre (5)</span>
+    <span class="leg"><span class="leg-dot" style="background:#6C93F5"></span>Frequentemente (4)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FFC857"></span>Às Vezes (3)</span>
+    <span class="leg"><span class="leg-dot" style="background:#F5A25D"></span>Raramente (2)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FF6B6B"></span>Nunca (1)</span>
+  </div>
+  <table class="assess">
+    <thead><tr><th class="assess-h">Afirmação</th><th class="assess-h">Sempre</th><th class="assess-h">Frequent.</th><th class="assess-h">Às Vezes</th><th class="assess-h">Raramente</th><th class="assess-h">Nunca</th></tr></thead>
+    <tbody id="tb2"></tbody>
+  </table>
+</div>
+
+<div class="dim-section reveal">
+  <div class="dim-header">
+    <div class="dim-icon">🧩</div>
+    <div>
+      <div class="dim-eyebrow">Dimensão 3 de 4</div>
+      <div class="dim-title">Resolução de Problemas
+        <span class="info-icon" tabindex="0">i<span class="info-tooltip">
+          <b>Conceito</b>Resolução de problemas é o processo estruturado de identificar uma situação problemática, gerar alternativas de solução, avaliá-las e escolher a mais eficaz — em vez de reagir por impulso ou hábito.
+          <b>Por que importa</b>O modelo clássico de resolução de problemas (orientação geral → definição do problema → geração de alternativas → tomada de decisão → verificação) é a base de praticamente todo treinamento moderno de tomada de decisão em equipes de projeto.
+          <b>Referências</b><i>D'Zurilla, T. J., & Goldfried, M. R. (1971). Problem Solving and Behavior Modification. Journal of Abnormal Psychology, 78(1), 107–126.</i><i>PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</i>
+        </span></span>
+      </div>
+    </div>
+  </div>
+  <div class="legend-bar">
+    <span class="leg"><span class="leg-dot" style="background:#2FE0A8"></span>Sempre (5)</span>
+    <span class="leg"><span class="leg-dot" style="background:#6C93F5"></span>Frequentemente (4)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FFC857"></span>Às Vezes (3)</span>
+    <span class="leg"><span class="leg-dot" style="background:#F5A25D"></span>Raramente (2)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FF6B6B"></span>Nunca (1)</span>
+  </div>
+  <table class="assess">
+    <thead><tr><th class="assess-h">Afirmação</th><th class="assess-h">Sempre</th><th class="assess-h">Frequent.</th><th class="assess-h">Às Vezes</th><th class="assess-h">Raramente</th><th class="assess-h">Nunca</th></tr></thead>
+    <tbody id="tb3"></tbody>
+  </table>
+</div>
+
+<div class="dim-section reveal">
+  <div class="dim-header">
+    <div class="dim-icon">🎯</div>
+    <div>
+      <div class="dim-eyebrow">Dimensão 4 de 4</div>
+      <div class="dim-title">Pensamento Estratégico
+        <span class="info-icon" tabindex="0">i<span class="info-tooltip">
+          <b>Conceito</b>Pensamento estratégico é a capacidade de sintetizar informação dispersa em uma visão de direção coerente — diferente do planejamento estratégico formal, que é sobre análise e programação.
+          <b>Por que importa</b>O artigo que redefiniu o campo argumenta que estratégia não nasce apenas de planejamento formal e dados 'de cima para baixo': ela emerge também do aprendizado informal em qualquer nível da organização — por isso encorajar padrões e alternativas, não só seguir o plano, é uma competência central do gerente de projetos.
+          <b>Referências</b><i>Mintzberg, H. (1994). The Fall and Rise of Strategic Planning. Harvard Business Review, 72(1), 107–114.</i><i>PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</i>
+        </span></span>
+      </div>
+    </div>
+  </div>
+  <div class="legend-bar">
+    <span class="leg"><span class="leg-dot" style="background:#2FE0A8"></span>Sempre (5)</span>
+    <span class="leg"><span class="leg-dot" style="background:#6C93F5"></span>Frequentemente (4)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FFC857"></span>Às Vezes (3)</span>
+    <span class="leg"><span class="leg-dot" style="background:#F5A25D"></span>Raramente (2)</span>
+    <span class="leg"><span class="leg-dot" style="background:#FF6B6B"></span>Nunca (1)</span>
+  </div>
+  <table class="assess">
+    <thead><tr><th class="assess-h">Afirmação</th><th class="assess-h">Sempre</th><th class="assess-h">Frequent.</th><th class="assess-h">Às Vezes</th><th class="assess-h">Raramente</th><th class="assess-h">Nunca</th></tr></thead>
+    <tbody id="tb4"></tbody>
+  </table>
+</div>
+
+<section>
+  <div class="cta-row reveal">
+    <button class="btn" onclick="calcResults()">Ver Meu Resultado →</button>
+  </div>
+  <div class="warn-box" id="warn">⚠ Ainda existem afirmações sem resposta. As linhas destacadas em vermelho precisam ser preenchidas.</div>
+</section>
+
+<section id="results">
+  <div class="kicker">Resultado</div>
+  <h2 class="title" style="margin-bottom:8px;">Seu Resultado</h2>
+  <p style="color:var(--muted); font-size:13.5px; margin-bottom:28px;">Baseado nas suas respostas — este é um ponto de partida para crescimento contínuo.</p>
+  <div class="method-formula" style="margin-bottom:28px;">📐 Fórmula aplicada: cada resposta recebe Sempre=5, Frequentemente=4, Às Vezes=3, Raramente=2, Nunca=1. A pontuação percentual de cada dimensão é calculada por (soma ÷ máximo) × 100, onde o máximo é o número de afirmações multiplicado por 5. Classificação final: ≥80% Excelente · ≥60% Bom · ≥40% Regular · &lt;40% Atenção.</div>
+  <div class="res-grid" id="resGrid"></div>
+  <h3 style="font-family:'Fraunces',serif; font-size:18px; margin-bottom:14px;">Análise por Dimensão</h3>
+  <div id="insBox"></div>
+  <div class="next">
+    <h3>Próximos Passos</h3>
+    <ul>
+      <li>Identifique as inconsistências comportamentais nas quatro dimensões e reflita sobre suas causas.</li>
+      <li>Elabore um plano de ação com marcos e datas para trabalhar os pontos que precisam de melhoria.</li>
+      <li>Comece com poucos itens e vá adicionando conforme avança.</li>
+      <li>Compartilhe sua autoavaliação com colegas de confiança para enriquecer a perspectiva.</li>
+      <li>Trabalhe com seu gestor ou PMO para garantir oportunidades de desenvolvimento e treinamento.</li>
+      <li>Acesse o PMI Power Skills Resource Hub para mais recursos de desenvolvimento.</li>
+    </ul>
+    <button class="btn-print" onclick="window.print()">🖨 Imprimir / Salvar como PDF</button>
+  </div>
+</section>
+
+<section id="conceitos">
+  <div class="kicker">Validação científica</div>
+  <h2 class="title" style="margin-bottom:10px;">Fundamentação conceitual das quatro dimensões</h2>
+  <p style="color:var(--muted); font-size:13.5px; max-width:680px; margin-bottom:28px;">As quatro dimensões avaliadas — e o próprio instrumento — têm origem no PMI Pulse of the Profession® 2023, que identificou liderança colaborativa, comunicação, resolução de problemas e pensamento estratégico como as quatro power skills mais associadas ao sucesso de projetos. Cada dimensão também se apoia em literatura acadêmica ou de referência prática consolidada, listada abaixo. Todas as referências foram verificadas de forma cruzada antes de entrarem nesta página.</p>
+  <div class="academic-grid">
+    
+    <div class="academic-card">
+      <div class="academic-head"><span class="icn">🤝</span><h4>Liderança Colaborativa</h4></div>
+      <span class="academic-label">Conceito</span>
+      <p>Liderança colaborativa é o estilo em que o gerente de projetos compartilha poder de decisão com a equipe e as partes interessadas, em vez de concentrar autoridade — construindo confiança, transparência e senso coletivo de responsabilidade.</p>
+      <span class="academic-label">Importância prática</span>
+      <p>Segundo a PMI, colaborativa é a power skill mais associada a projetos bem-sucedidos: equipes com liderança compartilhada relatam maior senso de propriedade sobre o trabalho e melhor desempenho, especialmente em setores intensivos em mão de obra.</p>
+      <div class="academic-cite">Pearce, C. L., & Conger, J. A. (Eds.). (2003). Shared Leadership: Reframing the Hows and Whys of Leadership. Sage Publications.</div>
+      <div class="academic-cite">PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</div>
+      <span class="academic-tier">Sage Publications (obra de referência acadêmica) e relatório de pesquisa do PMI.</span>
+    </div>
+
+    <div class="academic-card">
+      <div class="academic-head"><span class="icn">💬</span><h4>Comunicação</h4></div>
+      <span class="academic-label">Conceito</span>
+      <p>Comunicação eficaz é o processo de transmitir informação com precisão, adaptando estilo e canal ao público, e de escutar ativamente para verificar compreensão — não apenas emitir mensagens.</p>
+      <span class="academic-label">Importância prática</span>
+      <p>A teoria matemática da comunicação, criada para redes de telefonia, se tornou a base conceitual de todo modelo moderno de comunicação organizacional: toda mensagem tem um emissor, um canal sujeito a ruído, e um receptor — e falhas em qualquer um dos três pontos comprometem o entendimento.</p>
+      <div class="academic-cite">Shannon, C. E., & Weaver, W. (1949). The Mathematical Theory of Communication. University of Illinois Press.</div>
+      <div class="academic-cite">PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</div>
+      <span class="academic-tier">University of Illinois Press (obra fundadora da teoria da comunicação) e relatório de pesquisa do PMI.</span>
+    </div>
+
+    <div class="academic-card">
+      <div class="academic-head"><span class="icn">🧩</span><h4>Resolução de Problemas</h4></div>
+      <span class="academic-label">Conceito</span>
+      <p>Resolução de problemas é o processo estruturado de identificar uma situação problemática, gerar alternativas de solução, avaliá-las e escolher a mais eficaz — em vez de reagir por impulso ou hábito.</p>
+      <span class="academic-label">Importância prática</span>
+      <p>O modelo clássico de resolução de problemas (orientação geral → definição do problema → geração de alternativas → tomada de decisão → verificação) é a base de praticamente todo treinamento moderno de tomada de decisão em equipes de projeto.</p>
+      <div class="academic-cite">D'Zurilla, T. J., & Goldfried, M. R. (1971). Problem Solving and Behavior Modification. Journal of Abnormal Psychology, 78(1), 107–126.</div>
+      <div class="academic-cite">PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</div>
+      <span class="academic-tier">Journal of Abnormal Psychology (periódico acadêmico revisado por pares) e relatório de pesquisa do PMI.</span>
+    </div>
+
+    <div class="academic-card">
+      <div class="academic-head"><span class="icn">🎯</span><h4>Pensamento Estratégico</h4></div>
+      <span class="academic-label">Conceito</span>
+      <p>Pensamento estratégico é a capacidade de sintetizar informação dispersa em uma visão de direção coerente — diferente do planejamento estratégico formal, que é sobre análise e programação.</p>
+      <span class="academic-label">Importância prática</span>
+      <p>O artigo que redefiniu o campo argumenta que estratégia não nasce apenas de planejamento formal e dados 'de cima para baixo': ela emerge também do aprendizado informal em qualquer nível da organização — por isso encorajar padrões e alternativas, não só seguir o plano, é uma competência central do gerente de projetos.</p>
+      <div class="academic-cite">Mintzberg, H. (1994). The Fall and Rise of Strategic Planning. Harvard Business Review, 72(1), 107–114.</div>
+      <div class="academic-cite">PMI. (2023). Pulse of the Profession® 2023: Power Skills, Redefining Project Success. Project Management Institute.</div>
+      <span class="academic-tier">Harvard Business Review (publicação de referência prática) e relatório de pesquisa do PMI.</span>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand"><img src="data:image/png;base64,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" alt=""><div class="f-names">AB Business School<span class="f-prof">Prof. Dr. André Batalhão</span></div></div>
+    <div class="f-note">Instrumento desenvolvido pela AB Business School, com dimensões e itens informados pela pesquisa Pulse of the Profession® 2023 do Project Management Institute. PMI®, PMBOK® e Power Skills™ são marcas do Project Management Institute. Uso educacional.</div>
+  </div>
+</footer>
+
+<script>
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+var DATA = {"1": ["Asseguro que as informações do projeto sejam compartilhadas em tempo hábil", "Priorizo o desenvolvimento de relacionamentos sólidos com a equipe", "Forneço transparência sobre o raciocínio por trás das decisões-chave", "Me vejo e sou aceito como membro-chave da equipe", "Envolvo os membros da equipe e partes interessadas na tomada de decisões", "Busco opiniões divergentes de membros da equipe e partes interessadas", "Trabalho e busco contribuições em todas as áreas da organização", "Envolvo a equipe na resolução de problemas", "Respeito a necessidade da equipe de se concentrar em suas próprias tarefas", "Confio na minha equipe e nas partes interessadas", "Minha equipe está capacitada para operar de forma independente", "Minha equipe é encorajada a assumir riscos razoáveis", "Minha equipe sabe que eu a apoio", "Minha equipe e as partes interessadas estão engajadas", "Minha equipe e as partes interessadas confiam em mim", "Minha equipe usa 'nós' em vez de 'você' ou 'eu'", "Toda a equipe se sente responsável por resolver problemas", "Toda a equipe é responsável pelo sucesso geral do projeto", "Toda a equipe (inclusive eu) opera com transparência", "Não evitamos conflitos; os tratamos de forma construtiva"], "2": ["Dedico tempo para pensar sobre o que preciso comunicar", "Dedico tempo para pensar sobre como preciso comunicar", "Adapto meu estilo de comunicação às necessidades de cada público", "Adapto meu método de comunicação às necessidades de cada público", "Faço perguntas para verificar o entendimento", "Forneço exemplos práticos sempre que possível", "Mantenho as comunicações o mais concisas possível", "Observo a linguagem corporal e me adapto conforme necessário", "Passo tanto tempo ouvindo quanto falando", "Garanto que ouço ativamente e presto atenção", "Sou cuidadoso com as palavras que uso ao me comunicar", "Asseguro que comunico informações precisas", "Forneço um prazo para acompanhamento e obtenção de mais detalhes", "Cumpro esses prazos ou forneço uma atualização", "Respondo e-mails em tempo hábil", "Corrijo erros de comunicação o mais rápido possível", "Sinto-me confortável para falar em público", "Sinto-me confortável para me comunicar por escrito", "Resolvo problemas de comunicação rapidamente", "Se não tenho certeza sobre algo, deixo isso claro", "Minha equipe entende como se comunicar de forma eficaz", "Minha equipe se comunica de forma completa e em tempo hábil", "Minha equipe está comprometida com uma comunicação aberta e honesta", "As comunicações da equipe são corteses e profissionais"], "3": ["Crio um ambiente de confiança na equipe para que eu saiba sobre os problemas", "Estou disposto a tomar decisões difíceis quando necessário", "Explico minhas decisões para a equipe e partes interessadas", "Considero as necessidades do projeto e da equipe ao tomar decisões", "Priorizo a identificação, análise e gestão de riscos", "Entendo os problemas que cada risco pode causar", "Trabalho com minha equipe para prevenir problemas proativamente", "Acompanho para garantir que a resolução do problema tenha ocorrido", "Minha equipe me informa sobre os problemas imediatamente", "Minha equipe e eu trabalhamos para entender problemas e suas causas", "Minha equipe analisa problemas de forma eficaz e eficiente", "Como equipe, buscamos desenvolver soluções criativas", "Como equipe, buscamos desenvolver soluções práticas", "Como equipe, desenvolvemos abordagens alternativas", "Como equipe, entendemos os prós e contras de todas as alternativas", "Quando as decisões são tomadas, garanto que as ações sejam executadas"], "4": ["Considero as implicações de negócio de cada decisão", "Entendo o motivo pelo qual meus projetos estão sendo realizados", "Entendo os critérios de sucesso dos meus projetos", "Priorizo a capacidade de entregar benefícios ao negócio", "Colaboro com patrocinadores, clientes e outras partes interessadas", "Garanto que minha equipe entenda o propósito de negócio do projeto", "Incentivo minha equipe a desenvolver soluções que otimizem os benefícios", "Analiso o progresso em relação aos objetivos de negócio finais", "Adapto a tripla restrição se isso ajudar a entregar os resultados do projeto", "Identifico padrões e abordagens alternativas", "Garanto que minhas ações estejam alinhadas à estratégia organizacional", "Garanto que as ações da equipe estejam alinhadas à estratégia organizacional", "Sinto-me confortável com a complexidade", "Considero o retorno que pode ser obtido com qualquer mudança", "Minha equipe considera as necessidades do cliente e do negócio", "Discutimos o alinhamento de benefícios como equipe"]};
+var CATS = {
+  1: {label:"Liderança Colaborativa", icon:"🤝"},
+  2: {label:"Comunicação", icon:"💬"},
+  3: {label:"Resolução de Problemas", icon:"🧩"},
+  4: {label:"Pensamento Estratégico", icon:"🎯"}
+};
+var COLS = [
+  {val:'a', pts:5, cls:'c-a'}, {val:'o', pts:4, cls:'c-o'}, {val:'s', pts:3, cls:'c-s'},
+  {val:'r', pts:2, cls:'c-r'}, {val:'n', pts:1, cls:'c-n'}
+];
+var VALS = {a:5,o:4,s:3,r:2,n:1};
+
+function buildTable(tbId, sec) {
+  var tb = document.getElementById(tbId);
+  DATA[sec].forEach(function(stmt, i) {
+    var tr = document.createElement('tr');
+    tr.id = 'row_' + sec + '_' + i;
+    var html = '<td>' + stmt + '</td>';
+    COLS.forEach(function(col) {
+      var name = 'q_' + sec + '_' + i;
+      var id = name + '_' + col.val;
+      html += '<td><div class="r-wrap"><input type="radio" name="' + name + '" id="' + id + '" value="' + col.val + '" onchange="onAnswer()"><label for="' + id + '"></label></div></td>';
+    });
+    tr.innerHTML = html;
+    tb.appendChild(tr);
+  });
+}
+
+function onAnswer() {
+  var total = 0, answered = 0;
+  for (var s = 1; s <= 4; s++) {
+    DATA[s].forEach(function(_, i) {
+      total++;
+      if (document.querySelector('input[name="q_' + s + '_' + i + '"]:checked')) answered++;
+    });
+  }
+  var pct = Math.round((answered / total) * 100);
+  document.getElementById('pFill').style.width = pct + '%';
+  document.getElementById('pPct').textContent = pct + '%';
+  document.getElementById('pLabel').textContent = answered + ' / ' + total + ' respondidas';
+}
+
+function startAssessment() {
+  document.getElementById('mainContent').style.display = 'block';
+  document.getElementById('pbar').classList.add('show');
+  document.querySelectorAll('.btn')[0].style.display = 'none';
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  setTimeout(function() { document.getElementById('mainContent').scrollIntoView({behavior:'smooth'}); }, 100);
+}
+
+function calcResults() {
+  var missing = [];
+  for (var s = 1; s <= 4; s++) {
+    DATA[s].forEach(function(_, i) {
+      var row = document.getElementById('row_' + s + '_' + i);
+      if (!document.querySelector('input[name="q_' + s + '_' + i + '"]:checked')) { missing.push({s:s, i:i}); row.classList.add('unanswered'); }
+      else { row.classList.remove('unanswered'); }
+    });
+  }
+  if (missing.length > 0) {
+    document.getElementById('warn').classList.add('on');
+    var first = missing[0];
+    document.getElementById('row_' + first.s + '_' + first.i).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  document.getElementById('warn').classList.remove('on');
+
+  var scores = {};
+  for (var s = 1; s <= 4; s++) {
+    var sum = 0, max = DATA[s].length * 5;
+    DATA[s].forEach(function(_, i) { var v = document.querySelector('input[name="q_' + s + '_' + i + '"]:checked').value; sum += VALS[v]; });
+    var pct = Math.round((sum / max) * 100);
+    var cls, badge;
+    if (pct >= 80) { cls = 'sc-ex'; badge = 'Excelente'; }
+    else if (pct >= 60) { cls = 'sc-bo'; badge = 'Bom'; }
+    else if (pct >= 40) { cls = 'sc-re'; badge = 'Regular'; }
+    else { cls = 'sc-at'; badge = 'Atenção'; }
+    scores[s] = {sum:sum, max:max, pct:pct, cls:cls, badge:badge};
+  }
+
+  var grid = document.getElementById('resGrid');
+  grid.innerHTML = '';
+  for (var s = 1; s <= 4; s++) {
+    var sc = scores[s];
+    grid.innerHTML += '<div class="res-card ' + sc.cls + '"><div class="res-icon">' + CATS[s].icon + '</div><div class="res-cat">' + CATS[s].label + '</div><div class="res-pct">' + sc.pct + '%</div><span class="res-badge">' + sc.badge + '</span><div style="font-size:11px;color:var(--muted-2);margin-bottom:6px">' + sc.sum + ' de ' + sc.max + ' pts</div><div class="res-track"><div class="res-fill" data-w="' + sc.pct + '" style="width:0%"></div></div></div>';
+  }
+  setTimeout(function() { document.querySelectorAll('.res-fill[data-w]').forEach(function(el) { el.style.width = el.getAttribute('data-w') + '%'; }); }, 120);
+
+  var ins = document.getElementById('insBox');
+  ins.innerHTML = '';
+  var msgs = {
+    'sc-ex': function(cat) { return 'Você demonstra forte consistência em <strong>' + cat + '</strong>. Continue cultivando estas práticas e considere servir de referência para sua equipe nesta dimensão.'; },
+    'sc-bo': function(cat) { return 'Você apresenta bom desempenho em <strong>' + cat + '</strong>, com algumas oportunidades de melhoria. Identifique as afirmações com menor frequência e crie hábitos específicos para avançar.'; },
+    'sc-re': function(cat) { return 'Em <strong>' + cat + '</strong>, há espaço significativo para crescimento. Priorize esta dimensão no seu plano de desenvolvimento com metas concretas e prazos definidos.'; },
+    'sc-at': function(cat) { return '<strong>' + cat + '</strong> requer atenção imediata. Busque apoio do seu gestor ou PMO, invista em treinamentos específicos e estabeleça um plano de ação com acompanhamento frequente.'; }
+  };
+  for (var s = 1; s <= 4; s++) {
+    var sc = scores[s];
+    ins.innerHTML += '<div class="ins-block"><h4>' + CATS[s].icon + ' ' + CATS[s].label + ' — ' + sc.pct + '% (' + sc.badge + ')</h4><p>' + msgs[sc.cls](CATS[s].label) + '</p></div>';
+  }
+
+  var r = document.getElementById('results');
+  r.classList.add('on');
+  r.scrollIntoView({behavior:'smooth'});
+}
+
+buildTable('tb1', 1); buildTable('tb2', 2); buildTable('tb3', 3); buildTable('tb4', 4);
+</script>
+
+</body>
+</html>
